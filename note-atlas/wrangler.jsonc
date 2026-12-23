@@ -26,5 +26,12 @@
    "binding": "ANALYTICS",
    "dataset": "karin_note_atlas_events"
   }
+ ],
+ "d1_databases": [
+  {
+   "binding": "DB",
+   "database_name": "karin-portal",
+   "database_id": "30e3721e-1844-4bed-bb18-c76756cf479a"
+  }
  ]
 }
