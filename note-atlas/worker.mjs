@@ -1,6 +1,7 @@
 // Only the allowlisted build output is served. No GitHub access at runtime.
-// Analytics: POST /api/event writes to Workers Analytics Engine (binding ANALYTICS)
-// and structured Workers Logs. No IP address is stored.
+// Analytics: POST /api/event writes to Workers Analytics Engine (binding ANALYTICS),
+// D1 (binding DB, table atlas_events) and structured Workers Logs. No IP address is stored;
+// visitor is a random UUID the browser keeps in localStorage.
 const ALLOWED = new Set(['pageview','select','open_note','outbound','search','zoom_in','zoom_out','reset','toggle_themes','heartbeat','hidden','visible','exit']);
 function clean(v, max = 300) { return typeof v === 'string' ? v.slice(0, max) : ''; }
 async function handleEvent(request, env) {
@@ -12,6 +13,7 @@ async function handleEvent(request, env) {
   const cf = request.cf || {};
   const event = {
     type,
+    visitor: clean(body.visitor, 64),
     session: clean(body.session, 64),
     article: clean(body.article || body.selected, 32),
     destination: clean(body.destination, 300),
@@ -32,11 +34,24 @@ async function handleEvent(request, env) {
   console.log(JSON.stringify({ atlas_event: event }));
   try {
     env.ANALYTICS?.writeDataPoint({
-      blobs: [event.type, event.session, event.article, event.destination, event.via, event.referrer, event.path, event.utm_source, event.utm_medium, event.utm_campaign, event.viewport, event.lang, event.tz, event.country, event.colo],
+      // visitor is appended last so existing blob positions keep their meaning.
+      blobs: [event.type, event.session, event.article, event.destination, event.via, event.referrer, event.path, event.utm_source, event.utm_medium, event.utm_campaign, event.viewport, event.lang, event.tz, event.country, event.colo, event.visitor],
       doubles: [event.elapsed_ms, event.actions],
       indexes: [event.session || 'anonymous'],
     });
   } catch (e) { console.log(JSON.stringify({ atlas_event_error: String(e) })); }
+  try {
+    if (env.DB) {
+      await env.DB.prepare(
+        'INSERT INTO atlas_events (ts, type, visitor, session, article, destination, via, referrer, path, utm_source, utm_medium, utm_campaign, viewport, lang, tz, country, colo, elapsed_ms, actions) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+      ).bind(
+        Date.now(), event.type, event.visitor, event.session, event.article, event.destination,
+        event.via, event.referrer, event.path, event.utm_source, event.utm_medium, event.utm_campaign,
+        event.viewport, event.lang, event.tz, event.country, event.colo,
+        Math.round(event.elapsed_ms), Math.round(event.actions)
+      ).run();
+    }
+  } catch (e) { console.log(JSON.stringify({ atlas_event_db_error: String(e) })); }
   return new Response(null, { status: 204 });
 }
 export default { async fetch(request, env) {
