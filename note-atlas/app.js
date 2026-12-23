@@ -84,7 +84,7 @@ function shells(root){
 // The thumbnail IS the node: its centre sits exactly where the old
 // circle centre was (node x,y). Size varies by depth only.
 function placeCovers(small){
- const widths=small?[93,66,51,39,26,81]:[168,126,93,69,41,99];
+ const widths=small?[220,117,51,39,26,81]:[398,224,93,69,41,99];
  for(const n of nodes){
    const width=widths[n.depth],height=Math.round(width*670/1280);
    n.photo={x:-width/2,y:-height/2,width,height};
