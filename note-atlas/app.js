@@ -20,9 +20,12 @@ const rings=viewport.append('g'), eg=viewport.append('g'), ng=viewport.append('g
 const zoom=d3.zoom().scaleExtent([.22,4]).on('zoom',e=>{viewport.attr('transform',e.transform);captions()});svg.call(zoom).on('dblclick.zoom',null);
 let selected=null, showThemes=false, w=0,h=0,paths,near=new Set(),outSet=new Set(),inSet=new Set(),focusScale=1;
 const colors=d3.scaleOrdinal().domain([...new Set(nodes.map(n=>n.group))]).range(['#b7abff','#89ded4','#ffcc87','#8db9ff','#f5a9cb','#c6e6a5','#b1c4e5']);
-const dots=ng.selectAll('g').data(nodes,d=>d.id).join('g').attr('class','node').attr('data-id',d=>d.id).attr('role','button').attr('tabindex',0).attr('aria-label',d=>d.title||d.label);
+// "New!!" badge: articles dated within the last 7 days (near-future dates included).
+const today=new Date();today.setHours(0,0,0,0);
+function isNew(n){if(!n.date)return false;const d=new Date(n.date+'T00:00:00');if(isNaN(d))return false;const diff=(today-d)/86400000;return diff<=7&&diff>=-7}
+for(const n of nodes)n.isNew=isNew(n);
+const dots=ng.selectAll('g').data(nodes,d=>d.id).join('g').attr('class',d=>'node'+(d.isNew?' is-new':'')).attr('data-id',d=>d.id).attr('role','button').attr('tabindex',0).attr('aria-label',d=>(d.title||d.label)+(d.isNew?'（New!!）':''));
 dots.append('circle').attr('class','hit').attr('r',19);
-dots.append('circle').attr('class','dot').attr('r',5).attr('fill',d=>colors(d.group));
 function titleCard(n){
  const canvas=document.createElement('canvas');canvas.width=320;canvas.height=168;
  const c=canvas.getContext('2d');
@@ -36,7 +39,13 @@ dots.append('image').attr('class','cover')
  .on('load',function(){this.classList.add('loaded')})
  .on('error',function(e,n){d3.select(this).on('error',null).attr('href',titleCard(n))})
  .attr('href',n=>n.cover||titleCard(n));
-dots.append('text').attr('x',0).attr('y',19).attr('text-anchor','middle').text(d=>d.label.length>17?d.label.slice(0,16)+'…':d.label);
+// The cover thumbnail itself is the node: a frame around it carries
+// focus / near / far state (stroke colour + width, size by depth, opacity).
+dots.append('rect').attr('class','frame').attr('rx',5).attr('stroke',d=>colors(d.group));
+const badges=dots.filter(d=>d.isNew).append('g').attr('class','new-badge').attr('aria-hidden','true');
+badges.append('rect').attr('x',-40).attr('y',-9).attr('width',42).attr('height',17).attr('rx',8.5);
+badges.append('text').attr('x',-19).attr('y',3.5).attr('text-anchor','middle').text('New!!');
+dots.append('text').attr('class','label').attr('x',0).attr('y',19).attr('text-anchor','middle').text(d=>d.label.length>17?d.label.slice(0,16)+'…':d.label);
 dots.append('title').text(d=>d.title||d.label+'（正式タイトル未確認）');
 function open(d,via='dblclick'){track('open_note',{article:d.id,destination:d.url,via});window.open(d.url,'_blank','noopener,noreferrer')}
 let pending;dots.on('click',(e,d)=>{e.stopPropagation();clearTimeout(pending);pending=setTimeout(()=>select(d),290)}).on('dblclick',(e,d)=>{e.stopPropagation();clearTimeout(pending);open(d,'dblclick')}).on('keydown',(e,d)=>{if(e.key==='Enter'){e.preventDefault();select(d)}if(e.key===' '){e.preventDefault();open(d,'keyboard')}});
@@ -98,6 +107,11 @@ function placeCovers(small){
  dots.select('.cover').transition().duration(430)
    .attr('x',n=>n.photo.x).attr('y',n=>n.photo.y)
    .attr('width',n=>n.photo.width).attr('height',n=>n.photo.height);
+ dots.select('.frame').transition().duration(430)
+   .attr('x',n=>n.photo.x).attr('y',n=>n.photo.y)
+   .attr('width',n=>n.photo.width).attr('height',n=>n.photo.height);
+ dots.select('.new-badge').transition().duration(430)
+   .attr('transform',n=>'translate('+(n.photo.x+n.photo.width)+','+n.photo.y+')');
 }
 
 function layout(){
@@ -139,9 +153,8 @@ function layout(){
  for(const n of nodes){n.radius=sizes[n.depth];n.font=fonts[n.depth]}
  placeCovers(small);
  dots.attr('data-depth',n=>n.depth).classed('dim',n=>n.depth===4).sort((a,b)=>b.depth-a.depth);
- dots.select('.dot').transition().duration(400).attr('r',n=>n.radius);
  dots.select('.hit').attr('r',n=>Math.max(n.radius+4,small?17:15));
- dots.select('text').style('font-size',n=>n.font+'px').attr('y',n=>n.radius+n.font+4)
+ dots.select('text.label').style('font-size',n=>n.font+'px').attr('y',n=>n.radius+n.font+4)
    .each(function(n){n.tw=this.getComputedTextLength()});
  paths.style('opacity',e=>!selected?null:Math.max(e.source.depth,e.target.depth)===4 ? .055:e.theme ? .21:Math.max(e.source.depth,e.target.depth)===3 ? .36:Math.max(e.source.depth,e.target.depth)===2 ? .62:1);
  sim.force('collision').radius(n=>n.radius+6);
@@ -156,7 +169,7 @@ function captions(){
    const p=n.photo,l=n.x+p.x,t=n.y+p.y;
    boxes.push([l-1,t-1,l+p.width+1,t+p.height+1]);
  }
- d3.selectAll(ng.selectAll('.node text').nodes().reverse()).each(function(n){
+ d3.selectAll(ng.selectAll('.node text.label').nodes().reverse()).each(function(n){
    if(!selected){this.style.pointerEvents='visiblePainted';this.style.opacity=1;this.setAttribute('x',0);this.setAttribute('y',Math.max(n.radius,n.photo?n.photo.y+n.photo.height:0)+n.font+5);return}
    const factor=1/Math.max(1,Math.min(k,1.7)),half=n.tw*factor/2+3;
    this.style.fontSize=n.font*factor+'px';
@@ -178,14 +191,34 @@ function captions(){
  });
 }
 function list(id,label,items){const el=$(id);el.replaceChildren();const h=document.createElement('h3');h.textContent=label+' ('+items.length+')';el.append(h);if(!items.length){const p=document.createElement('span');p.className='muted';p.textContent='台帳に確認済みのリンクなし';el.append(p)}for(const n of items){const b=document.createElement('button');b.textContent=n.label;b.onclick=()=>select(n);el.append(b)}}
-function select(d){selectedId=d.id;track('select',{article:d.id});clearTimeout(pending);if(selected){selected.fx=null;selected.fy=null}selected=d;outSet=new Set(edges.filter(e=>e.source===d).map(e=>e.target.id));inSet=new Set(edges.filter(e=>e.target===d).map(e=>e.source.id));near=new Set([...outSet,...inSet]);dots.classed('focus',n=>n===d).classed('near',n=>near.has(n.id)).classed('dim',n=>n!==d&&!near.has(n.id));dots.select('.dot').attr('fill',n=>n===d?'#dffbff':outSet.has(n.id)?palette.out:inSet.has(n.id)?palette.in:colors(n.group));dots.filter(n=>n===d).raise();$('title').textContent=d.title||d.label;$('titleStatus').textContent=d.title?'':'正式タイトルは台帳未収録';$('meta').textContent=d.group+(d.date?' · '+d.date:'');$('open').href=d.url;$('open').hidden=false;list('outList','この記事からのおすすめ',[...outSet].map(id=>byId.get(id)));list('inList','この記事へのおすすめ',[...inSet].map(id=>byId.get(id)));if(showThemes){list('themeList','テーマ関連（参考）',[...new Set(themes.filter(e=>e.source===d||e.target===d).map(e=>e.source===d?e.target:e.source))])}else $('themeList').replaceChildren();setPaths();layout()}
+function select(d){selectedId=d.id;track('select',{article:d.id});clearTimeout(pending);if(selected){selected.fx=null;selected.fy=null}selected=d;outSet=new Set(edges.filter(e=>e.source===d).map(e=>e.target.id));inSet=new Set(edges.filter(e=>e.target===d).map(e=>e.source.id));near=new Set([...outSet,...inSet]);dots.classed('focus',n=>n===d).classed('near',n=>near.has(n.id)).classed('dim',n=>n!==d&&!near.has(n.id));dots.select('.frame').attr('stroke',n=>n===d?'#dffbff':outSet.has(n.id)?palette.out:inSet.has(n.id)?palette.in:colors(n.group));dots.filter(n=>n===d).raise();$('title').textContent=d.title||d.label;$('titleStatus').textContent=d.title?'':'正式タイトルは台帳未収録';$('meta').textContent=d.group+(d.date?' · '+d.date:'');$('open').href=d.url;$('open').hidden=false;list('outList','この記事からのおすすめ',[...outSet].map(id=>byId.get(id)));list('inList','この記事へのおすすめ',[...inSet].map(id=>byId.get(id)));if(showThemes){list('themeList','テーマ関連（参考）',[...new Set(themes.filter(e=>e.source===d||e.target===d).map(e=>e.source===d?e.target:e.source))])}else $('themeList').replaceChildren();setPaths();layout()}
 function resize(){const b=svg.node().getBoundingClientRect();w=b.width;h=b.height;if(w&&h)layout()}new ResizeObserver(resize).observe(svg.node());
 $('plus').onclick=()=>{track('zoom_in');svg.transition().duration(200).call(zoom.scaleBy,1.3)};$('minus').onclick=()=>{track('zoom_out');svg.transition().duration(200).call(zoom.scaleBy,1/1.3)};
-$('reset').onclick=()=>{track('reset');clearTimeout(pending);if(selected){selected.fx=null;selected.fy=null}selected=null;outSet.clear();inSet.clear();near.clear();dots.classed('focus near dim',false);dots.select('.dot').attr('fill',n=>colors(n.group));$('title').textContent='記事を選択';$('titleStatus').textContent='';$('meta').textContent='全体表示';$('open').hidden=true;for(const id of ['outList','inList','themeList'])$(id).replaceChildren();setPaths();layout()};
+$('reset').onclick=()=>{track('reset');clearTimeout(pending);if(selected){selected.fx=null;selected.fy=null}selected=null;outSet.clear();inSet.clear();near.clear();dots.classed('focus near dim',false);dots.select('.frame').attr('stroke',n=>colors(n.group));$('title').textContent='記事を選択';$('titleStatus').textContent='';$('meta').textContent='全体表示';$('open').hidden=true;for(const id of ['outList','inList','themeList'])$(id).replaceChildren();setPaths();layout()};
 $('related').onclick=()=>{track('toggle_themes');showThemes=!showThemes;$('related').setAttribute('aria-pressed',showThemes);$('related').textContent=showThemes?'テーマ関連を隠す':'テーマ関連を表示';$('themeLegend').hidden=!showThemes;if(selected)select(selected);else {setPaths();draw()}};
 $('search').oninput=()=>{const q=$('search').value.trim().toLowerCase(),r=$('results');r.replaceChildren();r.hidden=!q;if(!q)return;const found=nodes.filter(n=>(n.label+' '+(n.title||'')).toLowerCase().includes(q));if(!found.length){r.textContent='該当記事なし';return}for(const d of found.slice(0,30)){const b=document.createElement('button');b.textContent=d.title||d.label;b.onclick=()=>{select(d);r.hidden=true;$('search').value=''};r.append(b)}};$('search').onkeydown=e=>{if(e.key==='Escape')$('results').hidden=true;if(e.key==='Enter')$('results').querySelector('button')?.click()};
 document.addEventListener('pointerdown',e=>{if(!$('results').contains(e.target)&&e.target!==$('search'))$('results').hidden=true});
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a)track('outbound',{destination:a.href,article:selectedId})});
+// Galaxy switching: note (this graph) / Qiita / X (Coming Soon for now).
+let galaxy='note';
+function switchGalaxy(dest){
+ if(dest===galaxy)return;
+ galaxy=dest;
+ track('galaxy_switch',{destination:dest});
+ const away=dest!=='note';
+ document.body.classList.toggle('galaxy-away',away);
+ $('comingSoon').hidden=!away;
+ if(away){
+   $('comingGalaxy').textContent=(dest==='qiita'?'Qiita':'X')+'星系';
+   $('results').hidden=true;
+   $('backToNote').focus();
+ }else{
+   resize();
+ }
+}
+$('galaxyQiita').onclick=()=>switchGalaxy('qiita');
+$('galaxyX').onclick=()=>switchGalaxy('x');
+$('backToNote').onclick=()=>switchGalaxy('note');
 $('summary').textContent=nodes.length+' 記事 · '+edges.length+' 確認済み推薦 · 台帳 '+data.updated;
 const requestedArticle=new URLSearchParams(window.location.search).get('article');
 setPaths();resize();select(byId.get(requestedArticle)||byId.get('n7a59f5a9ec8c')||nodes.reduce((best,n)=>edges.filter(e=>e.source===n||e.target===n).length>edges.filter(e=>e.source===best||e.target===best).length?n:best,nodes[0]));
