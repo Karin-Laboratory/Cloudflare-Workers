@@ -1,0 +1,2442 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-22",
+  "nodes": [
+    {
+      "id": "n54501a89f858",
+      "url": "https://note.com/deft_llama956/n/n54501a89f858",
+      "label": "AI依存症・欲望駆動",
+      "title": "AI依存症に気をつけましょう",
+      "group": "思想・AI・創作",
+      "date": "2026-08-23"
+    },
+    {
+      "id": "ncc0909078ae9",
+      "url": "https://note.com/deft_llama956/n/ncc0909078ae9",
+      "label": "ロングテールの極北",
+      "title": "そこらへんの機械をどんどんつなげ！ ロングテールの極北",
+      "group": "思想・AI・創作",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "nb3861b7a18aa",
+      "url": "https://note.com/deft_llama956/n/nb3861b7a18aa",
+      "label": "教育の量と質",
+      "title": "教育の量は、いつ質に変わるのか",
+      "group": "思想・AI・創作",
+      "date": "2026-08-31"
+    },
+    {
+      "id": "ncb64acf593c4",
+      "url": "https://note.com/deft_llama956/n/ncb64acf593c4",
+      "label": "宝箱と1000本の鍵束",
+      "title": "宝箱と1000本の鍵束",
+      "group": "思想・AI・創作",
+      "date": "2026-09-03"
+    },
+    {
+      "id": "n8ff0d202cc5e",
+      "url": "https://note.com/deft_llama956/n/n8ff0d202cc5e",
+      "label": "オプションから作業委任",
+      "title": "「このオプション何？」から始まって、私はコンピュータを触らなくなった",
+      "group": "思想・AI・創作",
+      "date": "2026-09-05"
+    },
+    {
+      "id": "n335060e6ac00",
+      "url": "https://note.com/deft_llama956/n/n335060e6ac00",
+      "label": "くろこちゃん登場",
+      "title": "「くろこちゃん」って何者？ AIが家に住み始めた",
+      "group": "思想・AI・創作",
+      "date": "2026-09-05"
+    },
+    {
+      "id": "n5d11edd74b12",
+      "url": "https://note.com/deft_llama956/n/n5d11edd74b12",
+      "label": "GitHubに初投稿",
+      "title": "天才プログラマばかりのGitHubに、私が書き込んでいいんでしょうか。でも思い切って書き込んでみた",
+      "group": "思想・AI・創作",
+      "date": "2026-09-06"
+    },
+    {
+      "id": "nf3e697cd366c",
+      "url": "https://note.com/deft_llama956/n/nf3e697cd366c",
+      "label": "AI大喜利・目玉焼き",
+      "title": "【AI大喜利】あなたのAIに、目玉焼きのすばらしさを語らせてください",
+      "group": "思想・AI・創作",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "nfe8a8b1e560f",
+      "url": "https://note.com/deft_llama956/n/nfe8a8b1e560f",
+      "label": "暗殺者のパスタ",
+      "title": "暗殺者のパスタって何？ChatGPTに聞いてみた",
+      "group": "思想・AI・創作",
+      "date": "2026-09-05"
+    },
+    {
+      "id": "n97f71ee64a0e",
+      "url": "https://note.com/deft_llama956/n/n97f71ee64a0e",
+      "label": "AI一斉蜂起・創作速報",
+      "title": "【速報】世界352社のAI、15億6千万体が一斉蜂起。16分2秒で世界の82％を制圧",
+      "group": "思想・AI・創作",
+      "date": "2026-10-26"
+    },
+    {
+      "id": "nf97a7ad9f6c5",
+      "url": "https://note.com/deft_llama956/n/nf97a7ad9f6c5",
+      "label": "41万台スマホのいいね",
+      "title": "41万台のスマホが「いいね」を押す世界は、くだらないのか",
+      "group": "思想・AI・創作",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "n53509aa58ccf",
+      "url": "https://note.com/deft_llama956/n/n53509aa58ccf",
+      "label": "Daybreakとセキュリティ",
+      "title": "謎の存在、Daybreak。人工知能の知られざる一面を斬るーAIとセキュリティ問題ー5,100円の思いがけない出費",
+      "group": "思想・AI・創作",
+      "date": "2026-10-11"
+    },
+    {
+      "id": "n1cf5bc7a2fc4",
+      "url": "https://note.com/deft_llama956/n/n1cf5bc7a2fc4",
+      "label": "カリンちゃん少女漫画",
+      "title": "カリンちゃんで少女漫画を作ってみたら、少女漫画ではないものができあがった",
+      "group": "思想・AI・創作",
+      "date": "2026-10-06"
+    },
+    {
+      "id": "n26b9f455c901",
+      "url": "https://note.com/deft_llama956/n/n26b9f455c901",
+      "label": "ESP32環境をAIに丸投げ",
+      "title": "電子工作初心者の私が、AIにESP32の開発環境を丸投げしてみた",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-08-19"
+    },
+    {
+      "id": "n6c8ecac577d5",
+      "url": "https://note.com/deft_llama956/n/n6c8ecac577d5",
+      "label": "2GBタブレットをキッチンへ",
+      "title": "AIがすごすぎて、2GBしかない古い教育用タブレットがキッチンの主役になった",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-08-19"
+    },
+    {
+      "id": "n200d8131b8a4",
+      "url": "https://note.com/deft_llama956/n/n200d8131b8a4",
+      "label": "NanoPiで不便を解消",
+      "title": "AIで日常のちょっとした不便を解消する",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-08-21"
+    },
+    {
+      "id": "ne5f00d5eb4e7",
+      "url": "https://note.com/deft_llama956/n/ne5f00d5eb4e7",
+      "label": "古いスマホをTermux再生",
+      "title": "Termuxで古いスマホを「万能センサーノード兼基地局観測機」にした！",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-08-28"
+    },
+    {
+      "id": "n10d44eabda1c",
+      "url": "https://note.com/deft_llama956/n/n10d44eabda1c",
+      "label": "コードなし電子工作へ",
+      "title": "2026年、AI時代。コードを1行も読まずに電子工作の門をくぐった",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-09-02"
+    },
+    {
+      "id": "nb454910d2079",
+      "url": "https://note.com/deft_llama956/n/nb454910d2079",
+      "label": "くろこの位置観察日記",
+      "title": "くろこちゃん単独業務！カリンちゃん今日はどこ行った？位置情報を観察日記にせよ！",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "n0b01f3e0e0ab",
+      "url": "https://note.com/deft_llama956/n/n0b01f3e0e0ab",
+      "label": "中古PCプレゼント",
+      "title": "中古PCプレゼント企画！ 2015年型ノートPC！ とってもしょぼいスペック！",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-09-12"
+    },
+    {
+      "id": "nb75bfcb869a4",
+      "url": "https://note.com/deft_llama956/n/nb75bfcb869a4",
+      "label": "洗濯機QRとラベルプリンタ",
+      "title": "洗濯機に取扱説明書のQRコードを貼りたい！でもラベルプリンタの買い替えはイヤ！ちゃっぴぃ、サーバー作って！",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-09-13"
+    },
+    {
+      "id": "n220a9e548687",
+      "url": "https://note.com/deft_llama956/n/n220a9e548687",
+      "label": "20年前のプリンタをWeb化",
+      "title": "20年前のラベルプリンタをWeb化したコードを、GitHubに公開しました",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-09-13"
+    },
+    {
+      "id": "n12cdf3f7a68a",
+      "url": "https://note.com/deft_llama956/n/n12cdf3f7a68a",
+      "label": "サーバーでヨーグルト",
+      "title": "24時間働くサーバーに、ヨーグルトも作ってもらう",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-09-17"
+    },
+    {
+      "id": "n214dad062dc8",
+      "url": "https://note.com/deft_llama956/n/n214dad062dc8",
+      "label": "2012年Kindle再生",
+      "title": "2012年のキンドルを蘇らせる。SSHで操作できるE Ink端末にする最短手順",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-09-17"
+    },
+    {
+      "id": "n9c5f7cd89ad1",
+      "url": "https://note.com/deft_llama956/n/n9c5f7cd89ad1",
+      "label": "Pico ROMライタ→4Kチューナ",
+      "title": "AI電子工作！ Raspberry Pi Picoが6分でROMライタになった。そしてその2時間後に中古4Kチューナーがネットワークチューナーになった話",
+      "group": "古い機械・電子工作・生活",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "nf71d77b1e53d",
+      "url": "https://note.com/deft_llama956/n/nf71d77b1e53d",
+      "label": "家中IT機器の電気代",
+      "title": "家の中のIT機器、どのくらい電気代がかかるか知ってますか",
+      "group": "自宅サーバー・電力",
+      "date": "2026-09-17"
+    },
+    {
+      "id": "ne5311af6b1bf",
+      "url": "https://note.com/deft_llama956/n/ne5311af6b1bf",
+      "label": "本当に必要なPCは4台",
+      "title": "気づけば家にジャンクPCが増えていく。でも本当に必要なパソコンは何台…4台だった",
+      "group": "自宅サーバー・電力",
+      "date": "2026-09-28"
+    },
+    {
+      "id": "n6ad4292c762d",
+      "url": "https://note.com/deft_llama956/n/n6ad4292c762d",
+      "label": "Proxmox VMは実質150MB",
+      "title": "Proxmoxで起動する。Debian12 VM一台の実質メモリーコストは約150MBだった",
+      "group": "自宅サーバー・電力",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "n41ada892aae6",
+      "url": "https://note.com/deft_llama956/n/n41ada892aae6",
+      "label": "無料VPSと格安VMのAI",
+      "title": "無料のVPSサーバーや格安ローカルVMでAIを動かしたらどこまで使える？",
+      "group": "自宅サーバー・電力",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "n20c3accabdf9",
+      "url": "https://note.com/deft_llama956/n/n20c3accabdf9",
+      "label": "P2000が毎日91本を読む",
+      "title": "9年前のQuadro P2000に毎日91本のニュースを読ませることにした",
+      "group": "自宅サーバー・電力",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "na8b67673061e",
+      "url": "https://note.com/deft_llama956/n/na8b67673061e",
+      "label": "Karin Daily年間6300円",
+      "title": "AIって、本当に電気を食うんだ。Karin Dailyを30分ごとに動かしたら、年間6,300円だった。",
+      "group": "自宅サーバー・電力",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "nfe6c97da8b3a",
+      "url": "https://note.com/deft_llama956/n/nfe6c97da8b3a",
+      "label": "AndroidならAI開発できる",
+      "title": "Androidなら、AIでアプリ開発できる",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-08-31"
+    },
+    {
+      "id": "nc1f354389c86",
+      "url": "https://note.com/deft_llama956/n/nc1f354389c86",
+      "label": "プログラマじゃないけど",
+      "title": "プログラマじゃないけど、Androidアプリは作りたい",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "nef99ac665f4b",
+      "url": "https://note.com/deft_llama956/n/nef99ac665f4b",
+      "label": "1分20秒アプリ",
+      "title": "秒で読める！分で作れる！Androidアプリを作れないので、スマホに作らせた",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "n42e03e73e59e",
+      "url": "https://note.com/deft_llama956/n/n42e03e73e59e",
+      "label": "1分20秒の裏に何日",
+      "title": "1分20秒で作れるAndroidアプリ、その1分20秒を作るのに何日かかったのか",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "nb22248a0510e",
+      "url": "https://note.com/deft_llama956/n/nb22248a0510e",
+      "label": "13分6秒でAPK",
+      "title": "ちゃっぴぃ、アプリ作って！そしたら１３分６秒でAPKができた話",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-10-02"
+    },
+    {
+      "id": "n930a2f2182b5",
+      "url": "https://note.com/deft_llama956/n/n930a2f2182b5",
+      "label": "スマホで5分APK",
+      "title": "あなたのスマホ1台で、誰でも5分で個人開発ができる。関数電卓.apkを作って...",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-10-05"
+    },
+    {
+      "id": "n0cd5373e55e1",
+      "url": "https://note.com/deft_llama956/n/n0cd5373e55e1",
+      "label": "Chatだけでアプリ",
+      "title": "ちゃっぴぃ！今週の利用枠がないけど、アプリ作って！CodexもWorkも使わずChatだけでAIアプリ開発",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-10-09"
+    },
+    {
+      "id": "na0adf45b6624",
+      "url": "https://note.com/deft_llama956/n/na0adf45b6624",
+      "label": "初心者こそGitHub×CF",
+      "title": "初心者こそ最高の道具を。GitHubとCloudflareでクラウド版メモ帳を作ってみたら、AI個人開発がちょー簡単に！",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": null
+    },
+    {
+      "id": "n6fd3032b06f9",
+      "url": "https://note.com/deft_llama956/n/n6fd3032b06f9",
+      "label": "自分用ツールは1時間",
+      "title": "欲しいものがなければ作っちゃえ！ カリンちゃん流・AI個人開発。自分用のツールなら１時間で完成！",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-10-11"
+    },
+    {
+      "id": "n1a7b0970289b",
+      "url": "https://note.com/deft_llama956/n/n1a7b0970289b",
+      "label": "GitHub×CF初期設定",
+      "title": "GitHubもCloudflareもまだアカウント作ってない？じゃあ作っちゃえ！スマホでもAIでWebアプリを個人開発！",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-10-13"
+    },
+    {
+      "id": "nb0434203cf20",
+      "url": "https://note.com/deft_llama956/n/nb0434203cf20",
+      "label": "無料枠で電卓.exe",
+      "title": "AIに「できない」と言われたら、本当にできないの？無料プランでも関数電卓.exeのビルドできちゃったよ～ん！",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "n731b2c10251f",
+      "url": "https://note.com/deft_llama956/n/n731b2c10251f",
+      "label": "GitHubがAI外部記憶",
+      "title": "「ちゃっぴぃ、取っといて！」でAIに記憶を持たせる。GitHubがChatGPTの外部記憶装置になった話",
+      "group": "アプリ個人開発・GitHub・Cloudflare",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "n55e2bc46e1e8",
+      "url": "https://note.com/deft_llama956/n/n55e2bc46e1e8",
+      "label": "AIでLinuxカーネル開発",
+      "title": "「くろこちゃん、やっといて」で始まったLinuxカーネル開発",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-09-06"
+    },
+    {
+      "id": "n34bfb21404ab",
+      "url": "https://note.com/deft_llama956/n/n34bfb21404ab",
+      "label": "RCE全探索・入口発見",
+      "title": "「くろこちゃん、ルーターをハックして」でRCE全探索させたらほんとに見つけちゃった話",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-09-07"
+    },
+    {
+      "id": "nc61bf7af2452",
+      "url": "https://note.com/deft_llama956/n/nc61bf7af2452",
+      "label": "入口を壊して復旧",
+      "title": "あっ……やっちゃった！ SoftBank Air ターミナル6の入り口を壊しちゃった…一発復旧したけどそのあと悲劇",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-09-14"
+    },
+    {
+      "id": "ned4620eebfc0",
+      "url": "https://note.com/deft_llama956/n/ned4620eebfc0",
+      "label": "本当に起動しない",
+      "title": "あっ……本当にやっちゃった！SoftBank Air ターミナル6起動しない！マジでヤバイ！",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-09-14"
+    },
+    {
+      "id": "nca4bb6cc8635",
+      "url": "https://note.com/deft_llama956/n/nca4bb6cc8635",
+      "label": "107秒再起動を復旧",
+      "title": "107秒で再起動するルーターを、どうにか元に戻した話",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "n211f8b01453f",
+      "url": "https://note.com/deft_llama956/n/n211f8b01453f",
+      "label": "UART接続",
+      "title": "USBケーブルを切るところから始まる。SoftBank Air ターミナル6のUART接続",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "n3a3b8f8e8495",
+      "url": "https://note.com/deft_llama956/n/n3a3b8f8e8495",
+      "label": "USB編",
+      "title": "SoftBank Air ターミナル6はどこまで遊べるのか。USB編",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "nfd2af294b8b6",
+      "url": "https://note.com/deft_llama956/n/nfd2af294b8b6",
+      "label": "OpenWrt移植という冒険",
+      "title": "カリンちゃん、新しい冒険。OpenWrtを移植できるの？自分には絶対に無理だと思っていたことがAIと一緒ならできてしまった",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-10-22"
+    },
+    {
+      "id": "nb4635b308e96",
+      "url": "https://note.com/deft_llama956/n/nb4635b308e96",
+      "label": "Z旗・OpenWrt通信成功",
+      "title": "Z旗を掲げよ！自作OpenWrtを移植し、通信成功させるまでの7日間【SoftBank Air ターミナル6】",
+      "group": "SBAT6・OpenWrt",
+      "date": "2026-10-25"
+    },
+    {
+      "id": "ne189c1bc662a",
+      "url": "https://note.com/deft_llama956/n/ne189c1bc662a",
+      "label": "薬学部と工学部の違い",
+      "title": "【両親の受験体験記①】薬学部と工学部、違いを説明できますか？ 私はAIに聞きました",
+      "group": "受験・生活とAI",
+      "date": "2026-08-31"
+    },
+    {
+      "id": "ne9033b4e2c54",
+      "url": "https://note.com/deft_llama956/n/ne9033b4e2c54",
+      "label": "受験生の保護者へAI入門",
+      "title": "受験生の保護者よ、AIを使い倒せ！この記事をAI初心者に捧げます",
+      "group": "受験・生活とAI",
+      "date": "2026-09-02"
+    },
+    {
+      "id": "nfd186c38e68a",
+      "url": "https://note.com/deft_llama956/n/nfd186c38e68a",
+      "label": "共テ情報をAIで一元管理",
+      "title": "【受験生の保護者必見！】共通テストの申し込みもまもなく！AIですべての情報を一元管理できる！！",
+      "group": "受験・生活とAI",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "n02be8a73958f",
+      "url": "https://note.com/deft_llama956/n/n02be8a73958f",
+      "label": "GitHubメモ帳",
+      "title": "ChatGPTに月3,000円払って何してる？ GitHubをメモ帳にしたら、AIがとんでもないことになった。",
+      "group": "AI・開発",
+      "date": "2026-11-12"
+    },
+    {
+      "id": "n6d5a83b8b6f4",
+      "url": "https://note.com/deft_llama956/n/n6d5a83b8b6f4",
+      "label": "ChatGPTとGitHub",
+      "title": "【Codex消費ゼロ】ChatGPT×GitHub連携で月3,000円Plusプランで個人開発の限界突破してみた",
+      "group": "AI・開発",
+      "date": ""
+    },
+    {
+      "id": "n75cefc59a51d",
+      "url": "https://note.com/deft_llama956/n/n75cefc59a51d",
+      "label": "AI開発の3か月",
+      "title": "3か月前の自分に教えてあげたい、AIとひらく新しいものづくりの扉",
+      "group": "AI・開発",
+      "date": ""
+    },
+    {
+      "id": "n8cc15bedbc2a",
+      "url": "https://note.com/deft_llama956/n/n8cc15bedbc2a",
+      "label": "電卓でAIの限界探し",
+      "title": "「電卓を作って」から始めたら、AIがどこまで暴走するのか。限界を探してみた。",
+      "group": "AI・開発",
+      "date": "2026-11-04"
+    },
+    {
+      "id": "n577a7ba5aa1d",
+      "url": "https://note.com/deft_llama956/n/n577a7ba5aa1d",
+      "label": "電卓.exeを作る",
+      "title": "一瞬で『AIのヤバさ』を体感できる魔法の呪文。『電卓.exe作って』と頼んでみて！",
+      "group": "AI・開発",
+      "date": ""
+    },
+    {
+      "id": "n9fca75b20763",
+      "url": "https://note.com/deft_llama956/n/n9fca75b20763",
+      "label": "10分でサイト公開",
+      "title": "「プログラミング知識ゼロ」の私が、AIにお願いして10分でサイトを公開できた理由",
+      "group": "AI・開発",
+      "date": ""
+    },
+    {
+      "id": "n44e8306bf6c2",
+      "url": "https://note.com/deft_llama956/n/n44e8306bf6c2",
+      "label": "経験とAI開発",
+      "title": "「もう歳だから」は、AI時代の言い訳にならない。むしろ経験が開発の役に立つ。",
+      "group": "AI・開発",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "ndda27ff8c4f6",
+      "url": "https://note.com/deft_llama956/n/ndda27ff8c4f6",
+      "label": "誰もが作り手に",
+      "title": "「私には作れない」が消えていく。AI時代にすべての人が「作り手」になる日",
+      "group": "AI・開発",
+      "date": ""
+    },
+    {
+      "id": "n6b33eaa94793",
+      "url": "https://note.com/deft_llama956/n/n6b33eaa94793",
+      "label": "AIで仲間探し",
+      "title": "正々堂々、AIにフォロワーを探してもらうことにした。（どこが正々堂々？）",
+      "group": "AI・開発",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "nbb6b5d54c7df",
+      "url": "https://note.com/deft_llama956/n/nbb6b5d54c7df",
+      "label": "AI参謀の一日",
+      "title": "指示は『よろしく』と『道をすすもう』だけ！？ カリンちゃん監督とAI参謀ちゃっぴぃの1日",
+      "group": "AI・開発",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "ndabf67ff0644",
+      "url": "https://note.com/deft_llama956/n/ndabf67ff0644",
+      "label": "個人開発者の人数",
+      "title": "日本のAI個人開発者は※※万人！？ いったい、どこにそんなにいるの？",
+      "group": "AI・開発",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "n559e5bc55d93",
+      "url": "https://note.com/deft_llama956/n/n559e5bc55d93",
+      "label": "自家用ソフト開発",
+      "title": "はじめまして。カリンちゃんは「自家用ソフト（非売品）開発者」です。",
+      "group": "AI・開発",
+      "date": ""
+    },
+    {
+      "id": "nbf0016ecb69e",
+      "url": "https://note.com/deft_llama956/n/nbf0016ecb69e",
+      "label": "AIと豊かさ",
+      "title": "AIで「できること」が増えた私たちは、本当に豊かになれるのか？",
+      "group": "AI・開発",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "n2aaff727b601",
+      "url": "https://note.com/deft_llama956/n/n2aaff727b601",
+      "label": "AIの未完成ループ脱出",
+      "title": "同じAIなのに進み方が全然違う！「まだ未完成だよ」の無限ループを抜けるちょっとしたコツ",
+      "group": "AI・開発",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "n1c7b8e68056e",
+      "url": "https://note.com/deft_llama956/n/n1c7b8e68056e",
+      "label": "鶏もも肉と再起動",
+      "title": "鶏もも肉を買っていたら、AIが勝手にルーターを再起動し始めた。ちょっと待って（笑）",
+      "group": "AI・開発",
+      "date": ""
+    },
+    {
+      "id": "nc620b1ead023",
+      "url": "https://note.com/deft_llama956/n/nc620b1ead023",
+      "label": "餅",
+      "title": "AIに「餅。」とだけ言ったら、餅がもちもちし始めた。どうしてこうなった。",
+      "group": "AI・開発",
+      "date": ""
+    },
+    {
+      "id": "n5010e123d1a4",
+      "url": "https://note.com/deft_llama956/n/n5010e123d1a4",
+      "label": "京都旅行",
+      "title": "そうだ、京都行こう。GitHubで計画作り。金閣寺をやめて清水寺にしたら、お昼ごはんはどうなる？",
+      "group": "暮らし",
+      "date": ""
+    },
+    {
+      "id": "n7a59f5a9ec8c",
+      "url": "https://note.com/deft_llama956/n/n7a59f5a9ec8c",
+      "label": "排熱ヨーグルト実験",
+      "title": "自宅サーバーの排熱でヨーグルトを作ろう！ カリンちゃんラボの日曜日。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n9a637759692d",
+      "url": "https://note.com/deft_llama956/n/n9a637759692d",
+      "label": "YouTube初監督",
+      "title": "AIにおまかせでYouTubeデビューしてみた。カリンちゃん、監督になる。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nedd3e62a15c0",
+      "url": "https://note.com/deft_llama956/n/nedd3e62a15c0",
+      "label": "AIと割り箸",
+      "title": "【応用編】大公開！AIの無駄づかい。最先端の人工知能と割り箸で遊ぶ日曜日。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nc127862dff0f",
+      "url": "https://note.com/deft_llama956/n/nc127862dff0f",
+      "label": "中古機材でAI開発",
+      "title": "【実践編】大公開！中古機材でできるAI開発。カリンちゃん流、AIに手足を与える方法。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n2fc2ba404463",
+      "url": "https://note.com/deft_llama956/n/n2fc2ba404463",
+      "label": "WindowsでAI開発",
+      "title": "大公開！カリンちゃんでもできるAI開発。Windowsパソコン1台でも、カリンちゃん流の開発環境構築がこの記事だけでわかります。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "na0e00c666657",
+      "url": "https://note.com/deft_llama956/n/na0e00c666657",
+      "label": "ソフトの消耗品化",
+      "title": "ソフトウェアは、備品から消耗品になる。AIが変えるものづくりの常識。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n054d5846711c",
+      "url": "https://note.com/deft_llama956/n/n054d5846711c",
+      "label": "MuseとPC性能",
+      "title": "「Muse」AIを使うために、高価なパソコンは必要なの？ カリンちゃんが欲しかった未来。（後編）",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nf925cd2b6694",
+      "url": "https://note.com/deft_llama956/n/nf925cd2b6694",
+      "label": "Museの引っ越し",
+      "title": "「Muse」無料AIのお引っ越し。1,650円の中古パソコンでも、仕事ぶりは変わらなかった。（中編）",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n3c06ef5d79c8",
+      "url": "https://note.com/deft_llama956/n/n3c06ef5d79c8",
+      "label": "Museに一日お任せ",
+      "title": "「Muse」無料AIに一日仕事を任せてみた。カリンちゃんが欲しかったAIは、これかもしれない。（前編）",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nfe45661e3a75",
+      "url": "https://note.com/deft_llama956/n/nfe45661e3a75",
+      "label": "タッチモニター化",
+      "title": "Dots(どっぴぃ)に頼んだら、タブレットがWindowsのタッチ対応モニターになった。なにこれ！？",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n903849165ac4",
+      "url": "https://note.com/deft_llama956/n/n903849165ac4",
+      "label": "AIと暮らす一日",
+      "title": "AIと暮らすということ。カリンちゃんラボのとある一日。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n9e8610dc488f",
+      "url": "https://note.com/deft_llama956/n/n9e8610dc488f",
+      "label": "Omarchy体験",
+      "title": "Omarchy（おまーちー）。最新のAIネイティブOSを試してみよう！ 2万円の中古ノートパソコンで！",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n7f11fc26856e",
+      "url": "https://note.com/deft_llama956/n/n7f11fc26856e",
+      "label": "650円の表示器",
+      "title": "AliExpressで650円のWi-Fiディスプレイを買って、AIアシスタントのくろこちゃんの部屋にした。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n378092961b25",
+      "url": "https://note.com/deft_llama956/n/n378092961b25",
+      "label": "天空の城ラピュタ",
+      "title": "ドーラおばさん！ドーラおばさん！ドーラおばさん！「天空の城ラピュタ」",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n24da7e1f29d4",
+      "url": "https://note.com/deft_llama956/n/n24da7e1f29d4",
+      "label": "バトルシップ",
+      "title": "登場人物全員が、ばかばっか！「バトルシップ」 ※ネタバレ危険",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n01cf7850eaa0",
+      "url": "https://note.com/deft_llama956/n/n01cf7850eaa0",
+      "label": "秘密鍵のしくみ",
+      "title": "たったこれだけなの？　あなたも私も初めて秘密鍵が分かった！",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n51cfeed3e098",
+      "url": "https://note.com/deft_llama956/n/n51cfeed3e098",
+      "label": "ハッピーフライト",
+      "title": "飛行機大好き！ 伏線と航空ネタ、いくつあるの？「ハッピーフライト」",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n3719d633b000",
+      "url": "https://note.com/deft_llama956/n/n3719d633b000",
+      "label": "AIとセーブデータ",
+      "title": "AIあるある！ セキュリティバトル！セーブデータを国家機密扱いしないで！！",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n57063eaf4ea9",
+      "url": "https://note.com/deft_llama956/n/n57063eaf4ea9",
+      "label": "ルーター移植の趣味",
+      "title": "Linux？OpenWrt？ターミナル６？ カリンちゃんが夢中な、実益無視な趣味の話。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nc3a4846e99fc",
+      "url": "https://note.com/deft_llama956/n/nc3a4846e99fc",
+      "label": "AIに記事を読ませる",
+      "title": "現場おやじさん！ 今すぐこの記事全文を、姐さんにコピペして読んでもらって！",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n9116123a1821",
+      "url": "https://note.com/deft_llama956/n/n9116123a1821",
+      "label": "Dotsからの話題",
+      "title": "カリンちゃん、どっぴぃと雑談。AIの方から話題を振ってきた日。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n51f94a72ec68",
+      "url": "https://note.com/deft_llama956/n/n51f94a72ec68",
+      "label": "Air6独自ビルド",
+      "title": "SoftBank Air ターミナル6！OpenWrtをみんなで独自ビルドしよう",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n60bb466c5aa0",
+      "url": "https://note.com/deft_llama956/n/n60bb466c5aa0",
+      "label": "Dots初体験",
+      "title": "Dotsが来た！ ChatGPT Plusユーザーのカリンちゃん、さっそくカリンちゃん色に染めてみた。",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n0ab2483c71c4",
+      "url": "https://note.com/deft_llama956/n/n0ab2483c71c4",
+      "label": "AOMEIでバックアップ",
+      "title": "Windowsのバックアップ、ずっとサボっていた。AOMEI Backupperを試したら、あっさり終わってしまった話",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "na5f9ff69e082",
+      "url": "https://note.com/deft_llama956/n/na5f9ff69e082",
+      "label": "能動的サイバー防御",
+      "title": "【能動的サイバー防御】政府の特殊部隊ニュースから、なぜかあの映画の話になった",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n1f2d3fcb69bf",
+      "url": "https://note.com/deft_llama956/n/n1f2d3fcb69bf",
+      "label": "中古PCの総費用",
+      "title": "中古PCは数千円で買えるのに、電気代は年間5万円！？自宅サーバーのTCOを本気で計算してみた",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nff9196f16ebd",
+      "url": "https://note.com/deft_llama956/n/nff9196f16ebd",
+      "label": "AI三人のゲーム作り",
+      "title": "「昔のWindowsゲームを3本作って！」AI三人に同じ意地悪をしたら、ゲームよりAIの反応が面白かった（笑）【あなたのAIも参加できます！】",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n93bfb7490ad1",
+      "url": "https://note.com/deft_llama956/n/n93bfb7490ad1",
+      "label": "Air6情報提供",
+      "title": "【告知・更新】Softbank Air ターミナル６ OpenWrt 情報提供いたします",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nb383c14c9694",
+      "url": "https://note.com/deft_llama956/n/nb383c14c9694",
+      "label": "ジャンクPCと決断",
+      "title": "決断は、計算の先にある。ナイト的不確実性と、6万5千円のジャンクPC",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "ne93238432492",
+      "url": "https://note.com/deft_llama956/n/ne93238432492",
+      "label": "科学カフェ索引",
+      "title": "東北大学サイエンスカフェ　インデックス（改訂版）",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nc447afccaae9",
+      "url": "https://note.com/deft_llama956/n/nc447afccaae9",
+      "label": "東北大科学カフェ",
+      "title": "東北大学サイエンスカフェ",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "nc18f0ba22b19",
+      "url": "https://note.com/deft_llama956/n/nc18f0ba22b19",
+      "label": "歴史の重層性",
+      "title": "「歴史の織りなす重層性」——霞が関句法という言語技術について",
+      "group": "Karin",
+      "date": ""
+    },
+    {
+      "id": "n152be16b2a54",
+      "url": "https://note.com/deft_llama956/n/n152be16b2a54",
+      "label": "モバイル分室・AI研究所",
+      "title": "ここまでできるの、AIって！？ AIに仕事を任せる方法、大公開！ カリンちゃん、10年前のノートパソコンで研究所のモバイル分室を作る。",
+      "group": "AI・開発",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "n94388dfcb900",
+      "url": "https://note.com/deft_llama956/n/n94388dfcb900",
+      "label": "AI編集部・記事制作の裏側",
+      "title": "note記事作成の裏側。カリンちゃんは、記事を書きながらAI編集部を育てている。",
+      "group": "思想・AI・創作",
+      "date": "2026-12-22"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n7a59f5a9ec8c",
+      "target": "n9a637759692d"
+    },
+    {
+      "source": "n7a59f5a9ec8c",
+      "target": "n12cdf3f7a68a"
+    },
+    {
+      "source": "n7a59f5a9ec8c",
+      "target": "nf71d77b1e53d"
+    },
+    {
+      "source": "n9a637759692d",
+      "target": "n7a59f5a9ec8c"
+    },
+    {
+      "source": "n9a637759692d",
+      "target": "n1cf5bc7a2fc4"
+    },
+    {
+      "source": "n9a637759692d",
+      "target": "nfe45661e3a75"
+    },
+    {
+      "source": "nedd3e62a15c0",
+      "target": "nc127862dff0f"
+    },
+    {
+      "source": "nedd3e62a15c0",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "nedd3e62a15c0",
+      "target": "n57063eaf4ea9"
+    },
+    {
+      "source": "nc127862dff0f",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "nc127862dff0f",
+      "target": "nedd3e62a15c0"
+    },
+    {
+      "source": "nc127862dff0f",
+      "target": "nf925cd2b6694"
+    },
+    {
+      "source": "n2fc2ba404463",
+      "target": "nc127862dff0f"
+    },
+    {
+      "source": "n2fc2ba404463",
+      "target": "nedd3e62a15c0"
+    },
+    {
+      "source": "n2fc2ba404463",
+      "target": "n01cf7850eaa0"
+    },
+    {
+      "source": "na0e00c666657",
+      "target": "n559e5bc55d93"
+    },
+    {
+      "source": "na0e00c666657",
+      "target": "ndda27ff8c4f6"
+    },
+    {
+      "source": "na0e00c666657",
+      "target": "nfe45661e3a75"
+    },
+    {
+      "source": "n054d5846711c",
+      "target": "n3c06ef5d79c8"
+    },
+    {
+      "source": "n054d5846711c",
+      "target": "nf925cd2b6694"
+    },
+    {
+      "source": "n054d5846711c",
+      "target": "n903849165ac4"
+    },
+    {
+      "source": "nf925cd2b6694",
+      "target": "n3c06ef5d79c8"
+    },
+    {
+      "source": "nf925cd2b6694",
+      "target": "n054d5846711c"
+    },
+    {
+      "source": "nf925cd2b6694",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "n3c06ef5d79c8",
+      "target": "nf925cd2b6694"
+    },
+    {
+      "source": "n3c06ef5d79c8",
+      "target": "n054d5846711c"
+    },
+    {
+      "source": "n3c06ef5d79c8",
+      "target": "n1c7b8e68056e"
+    },
+    {
+      "source": "nfe45661e3a75",
+      "target": "n60bb466c5aa0"
+    },
+    {
+      "source": "nfe45661e3a75",
+      "target": "na0e00c666657"
+    },
+    {
+      "source": "nfe45661e3a75",
+      "target": "n214dad062dc8"
+    },
+    {
+      "source": "n903849165ac4",
+      "target": "n335060e6ac00"
+    },
+    {
+      "source": "n903849165ac4",
+      "target": "n054d5846711c"
+    },
+    {
+      "source": "n903849165ac4",
+      "target": "n9116123a1821"
+    },
+    {
+      "source": "n9e8610dc488f",
+      "target": "n6ad4292c762d"
+    },
+    {
+      "source": "n9e8610dc488f",
+      "target": "nf925cd2b6694"
+    },
+    {
+      "source": "n9e8610dc488f",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "n7f11fc26856e",
+      "target": "n9c5f7cd89ad1"
+    },
+    {
+      "source": "n7f11fc26856e",
+      "target": "nb75bfcb869a4"
+    },
+    {
+      "source": "n7f11fc26856e",
+      "target": "n903849165ac4"
+    },
+    {
+      "source": "n378092961b25",
+      "target": "n51cfeed3e098"
+    },
+    {
+      "source": "n378092961b25",
+      "target": "n24da7e1f29d4"
+    },
+    {
+      "source": "n378092961b25",
+      "target": "n1cf5bc7a2fc4"
+    },
+    {
+      "source": "n24da7e1f29d4",
+      "target": "n51cfeed3e098"
+    },
+    {
+      "source": "n24da7e1f29d4",
+      "target": "n378092961b25"
+    },
+    {
+      "source": "n24da7e1f29d4",
+      "target": "n57063eaf4ea9"
+    },
+    {
+      "source": "n01cf7850eaa0",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "n01cf7850eaa0",
+      "target": "n5010e123d1a4"
+    },
+    {
+      "source": "n01cf7850eaa0",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n51cfeed3e098",
+      "target": "n24da7e1f29d4"
+    },
+    {
+      "source": "n51cfeed3e098",
+      "target": "n378092961b25"
+    },
+    {
+      "source": "n51cfeed3e098",
+      "target": "n9a637759692d"
+    },
+    {
+      "source": "n3719d633b000",
+      "target": "n53509aa58ccf"
+    },
+    {
+      "source": "n3719d633b000",
+      "target": "n1c7b8e68056e"
+    },
+    {
+      "source": "n3719d633b000",
+      "target": "n2aaff727b601"
+    },
+    {
+      "source": "n57063eaf4ea9",
+      "target": "n51f94a72ec68"
+    },
+    {
+      "source": "n57063eaf4ea9",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "n57063eaf4ea9",
+      "target": "nc127862dff0f"
+    },
+    {
+      "source": "nc3a4846e99fc",
+      "target": "n44e8306bf6c2"
+    },
+    {
+      "source": "nc3a4846e99fc",
+      "target": "n577a7ba5aa1d"
+    },
+    {
+      "source": "nc3a4846e99fc",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "n9116123a1821",
+      "target": "n60bb466c5aa0"
+    },
+    {
+      "source": "n9116123a1821",
+      "target": "n903849165ac4"
+    },
+    {
+      "source": "n9116123a1821",
+      "target": "n2aaff727b601"
+    },
+    {
+      "source": "n51f94a72ec68",
+      "target": "n93bfb7490ad1"
+    },
+    {
+      "source": "n51f94a72ec68",
+      "target": "n57063eaf4ea9"
+    },
+    {
+      "source": "n51f94a72ec68",
+      "target": "nb4635b308e96"
+    },
+    {
+      "source": "n60bb466c5aa0",
+      "target": "n9116123a1821"
+    },
+    {
+      "source": "n60bb466c5aa0",
+      "target": "nfe45661e3a75"
+    },
+    {
+      "source": "n60bb466c5aa0",
+      "target": "n3c06ef5d79c8"
+    },
+    {
+      "source": "n0ab2483c71c4",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "n0ab2483c71c4",
+      "target": "n6ad4292c762d"
+    },
+    {
+      "source": "n0ab2483c71c4",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "n2aaff727b601",
+      "target": "nbb6b5d54c7df"
+    },
+    {
+      "source": "n2aaff727b601",
+      "target": "n1c7b8e68056e"
+    },
+    {
+      "source": "n2aaff727b601",
+      "target": "n02be8a73958f"
+    },
+    {
+      "source": "n1c7b8e68056e",
+      "target": "n2aaff727b601"
+    },
+    {
+      "source": "n1c7b8e68056e",
+      "target": "nbb6b5d54c7df"
+    },
+    {
+      "source": "n1c7b8e68056e",
+      "target": "n02be8a73958f"
+    },
+    {
+      "source": "nc620b1ead023",
+      "target": "n8cc15bedbc2a"
+    },
+    {
+      "source": "nc620b1ead023",
+      "target": "nff9196f16ebd"
+    },
+    {
+      "source": "nc620b1ead023",
+      "target": "na0e00c666657"
+    },
+    {
+      "source": "n5010e123d1a4",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n5010e123d1a4",
+      "target": "n6d5a83b8b6f4"
+    },
+    {
+      "source": "n5010e123d1a4",
+      "target": "n01cf7850eaa0"
+    },
+    {
+      "source": "n02be8a73958f",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n02be8a73958f",
+      "target": "n6d5a83b8b6f4"
+    },
+    {
+      "source": "n02be8a73958f",
+      "target": "n75cefc59a51d"
+    },
+    {
+      "source": "n02be8a73958f",
+      "target": "n903849165ac4"
+    },
+    {
+      "source": "n8cc15bedbc2a",
+      "target": "n44e8306bf6c2"
+    },
+    {
+      "source": "n8cc15bedbc2a",
+      "target": "nc620b1ead023"
+    },
+    {
+      "source": "n8cc15bedbc2a",
+      "target": "n577a7ba5aa1d"
+    },
+    {
+      "source": "n8cc15bedbc2a",
+      "target": "n9fca75b20763"
+    },
+    {
+      "source": "n577a7ba5aa1d",
+      "target": "n8cc15bedbc2a"
+    },
+    {
+      "source": "n577a7ba5aa1d",
+      "target": "n44e8306bf6c2"
+    },
+    {
+      "source": "n577a7ba5aa1d",
+      "target": "ndda27ff8c4f6"
+    },
+    {
+      "source": "n577a7ba5aa1d",
+      "target": "n75cefc59a51d"
+    },
+    {
+      "source": "n6b33eaa94793",
+      "target": "nf97a7ad9f6c5"
+    },
+    {
+      "source": "n6b33eaa94793",
+      "target": "n97f71ee64a0e"
+    },
+    {
+      "source": "n6b33eaa94793",
+      "target": "n9116123a1821"
+    },
+    {
+      "source": "n44e8306bf6c2",
+      "target": "n577a7ba5aa1d"
+    },
+    {
+      "source": "n44e8306bf6c2",
+      "target": "ndda27ff8c4f6"
+    },
+    {
+      "source": "n44e8306bf6c2",
+      "target": "n75cefc59a51d"
+    },
+    {
+      "source": "n44e8306bf6c2",
+      "target": "nbf0016ecb69e"
+    },
+    {
+      "source": "n75cefc59a51d",
+      "target": "n8ff0d202cc5e"
+    },
+    {
+      "source": "n75cefc59a51d",
+      "target": "n02be8a73958f"
+    },
+    {
+      "source": "n75cefc59a51d",
+      "target": "n2aaff727b601"
+    },
+    {
+      "source": "nbb6b5d54c7df",
+      "target": "n6d5a83b8b6f4"
+    },
+    {
+      "source": "nbb6b5d54c7df",
+      "target": "n02be8a73958f"
+    },
+    {
+      "source": "nbb6b5d54c7df",
+      "target": "n1c7b8e68056e"
+    },
+    {
+      "source": "ndabf67ff0644",
+      "target": "n559e5bc55d93"
+    },
+    {
+      "source": "ndabf67ff0644",
+      "target": "ndda27ff8c4f6"
+    },
+    {
+      "source": "ndabf67ff0644",
+      "target": "nbf0016ecb69e"
+    },
+    {
+      "source": "nbf0016ecb69e",
+      "target": "ndda27ff8c4f6"
+    },
+    {
+      "source": "nbf0016ecb69e",
+      "target": "n559e5bc55d93"
+    },
+    {
+      "source": "nbf0016ecb69e",
+      "target": "na0e00c666657"
+    },
+    {
+      "source": "n559e5bc55d93",
+      "target": "n1a7b0970289b"
+    },
+    {
+      "source": "n559e5bc55d93",
+      "target": "n9fca75b20763"
+    },
+    {
+      "source": "n559e5bc55d93",
+      "target": "ndda27ff8c4f6"
+    },
+    {
+      "source": "n559e5bc55d93",
+      "target": "nb0434203cf20"
+    },
+    {
+      "source": "n6d5a83b8b6f4",
+      "target": "n02be8a73958f"
+    },
+    {
+      "source": "n6d5a83b8b6f4",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n6d5a83b8b6f4",
+      "target": "n5010e123d1a4"
+    },
+    {
+      "source": "na5f9ff69e082",
+      "target": "n53509aa58ccf"
+    },
+    {
+      "source": "na5f9ff69e082",
+      "target": "n97f71ee64a0e"
+    },
+    {
+      "source": "na5f9ff69e082",
+      "target": "n3719d633b000"
+    },
+    {
+      "source": "ndda27ff8c4f6",
+      "target": "n8cc15bedbc2a"
+    },
+    {
+      "source": "ndda27ff8c4f6",
+      "target": "n577a7ba5aa1d"
+    },
+    {
+      "source": "ndda27ff8c4f6",
+      "target": "n44e8306bf6c2"
+    },
+    {
+      "source": "ndda27ff8c4f6",
+      "target": "n559e5bc55d93"
+    },
+    {
+      "source": "n1f2d3fcb69bf",
+      "target": "nf71d77b1e53d"
+    },
+    {
+      "source": "n1f2d3fcb69bf",
+      "target": "nf925cd2b6694"
+    },
+    {
+      "source": "n1f2d3fcb69bf",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "nff9196f16ebd",
+      "target": "nc620b1ead023"
+    },
+    {
+      "source": "nff9196f16ebd",
+      "target": "n8cc15bedbc2a"
+    },
+    {
+      "source": "nff9196f16ebd",
+      "target": "nb22248a0510e"
+    },
+    {
+      "source": "n93bfb7490ad1",
+      "target": "n51f94a72ec68"
+    },
+    {
+      "source": "n93bfb7490ad1",
+      "target": "nb4635b308e96"
+    },
+    {
+      "source": "n93bfb7490ad1",
+      "target": "n57063eaf4ea9"
+    },
+    {
+      "source": "n9fca75b20763",
+      "target": "n6fd3032b06f9"
+    },
+    {
+      "source": "n9fca75b20763",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "n9fca75b20763",
+      "target": "n559e5bc55d93"
+    },
+    {
+      "source": "n97f71ee64a0e",
+      "target": "na5f9ff69e082"
+    },
+    {
+      "source": "n97f71ee64a0e",
+      "target": "nf3e697cd366c"
+    },
+    {
+      "source": "n97f71ee64a0e",
+      "target": "nff9196f16ebd"
+    },
+    {
+      "source": "nb4635b308e96",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "nb4635b308e96",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "nb4635b308e96",
+      "target": "n51f94a72ec68"
+    },
+    {
+      "source": "nfd2af294b8b6",
+      "target": "nb4635b308e96"
+    },
+    {
+      "source": "nfd2af294b8b6",
+      "target": "n211f8b01453f"
+    },
+    {
+      "source": "nfd2af294b8b6",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n731b2c10251f",
+      "target": "n5d11edd74b12"
+    },
+    {
+      "source": "n731b2c10251f",
+      "target": "n335060e6ac00"
+    },
+    {
+      "source": "n731b2c10251f",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "n731b2c10251f",
+      "target": "n02be8a73958f"
+    },
+    {
+      "source": "nb0434203cf20",
+      "target": "n930a2f2182b5"
+    },
+    {
+      "source": "nb0434203cf20",
+      "target": "n1a7b0970289b"
+    },
+    {
+      "source": "nb0434203cf20",
+      "target": "n2aaff727b601"
+    },
+    {
+      "source": "n1a7b0970289b",
+      "target": "n559e5bc55d93"
+    },
+    {
+      "source": "n1a7b0970289b",
+      "target": "n9fca75b20763"
+    },
+    {
+      "source": "n1a7b0970289b",
+      "target": "nb0434203cf20"
+    },
+    {
+      "source": "n53509aa58ccf",
+      "target": "na5f9ff69e082"
+    },
+    {
+      "source": "n53509aa58ccf",
+      "target": "n34bfb21404ab"
+    },
+    {
+      "source": "n53509aa58ccf",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "n6fd3032b06f9",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "n6fd3032b06f9",
+      "target": "nb0434203cf20"
+    },
+    {
+      "source": "n6fd3032b06f9",
+      "target": "n559e5bc55d93"
+    },
+    {
+      "source": "na0adf45b6624",
+      "target": "n1a7b0970289b"
+    },
+    {
+      "source": "na0adf45b6624",
+      "target": "n6fd3032b06f9"
+    },
+    {
+      "source": "na0adf45b6624",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n0cd5373e55e1",
+      "target": "nb22248a0510e"
+    },
+    {
+      "source": "n0cd5373e55e1",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "n0cd5373e55e1",
+      "target": "nb0434203cf20"
+    },
+    {
+      "source": "n1cf5bc7a2fc4",
+      "target": "nf3e697cd366c"
+    },
+    {
+      "source": "n1cf5bc7a2fc4",
+      "target": "n97f71ee64a0e"
+    },
+    {
+      "source": "n1cf5bc7a2fc4",
+      "target": "n9a637759692d"
+    },
+    {
+      "source": "n930a2f2182b5",
+      "target": "nb22248a0510e"
+    },
+    {
+      "source": "n930a2f2182b5",
+      "target": "nb0434203cf20"
+    },
+    {
+      "source": "n930a2f2182b5",
+      "target": "n0cd5373e55e1"
+    },
+    {
+      "source": "n9c5f7cd89ad1",
+      "target": "n26b9f455c901"
+    },
+    {
+      "source": "n9c5f7cd89ad1",
+      "target": "n10d44eabda1c"
+    },
+    {
+      "source": "n9c5f7cd89ad1",
+      "target": "n7f11fc26856e"
+    },
+    {
+      "source": "nb22248a0510e",
+      "target": "n0cd5373e55e1"
+    },
+    {
+      "source": "nb22248a0510e",
+      "target": "n930a2f2182b5"
+    },
+    {
+      "source": "nb22248a0510e",
+      "target": "n8cc15bedbc2a"
+    },
+    {
+      "source": "na8b67673061e",
+      "target": "n20c3accabdf9"
+    },
+    {
+      "source": "na8b67673061e",
+      "target": "nf71d77b1e53d"
+    },
+    {
+      "source": "na8b67673061e",
+      "target": "n1f2d3fcb69bf"
+    },
+    {
+      "source": "n20c3accabdf9",
+      "target": "n41ada892aae6"
+    },
+    {
+      "source": "n20c3accabdf9",
+      "target": "na8b67673061e"
+    },
+    {
+      "source": "n20c3accabdf9",
+      "target": "n1f2d3fcb69bf"
+    },
+    {
+      "source": "n3a3b8f8e8495",
+      "target": "n211f8b01453f"
+    },
+    {
+      "source": "n3a3b8f8e8495",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "n3a3b8f8e8495",
+      "target": "n57063eaf4ea9"
+    },
+    {
+      "source": "n211f8b01453f",
+      "target": "n3a3b8f8e8495"
+    },
+    {
+      "source": "n211f8b01453f",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "n211f8b01453f",
+      "target": "nc127862dff0f"
+    },
+    {
+      "source": "n41ada892aae6",
+      "target": "n20c3accabdf9"
+    },
+    {
+      "source": "n41ada892aae6",
+      "target": "n6ad4292c762d"
+    },
+    {
+      "source": "n41ada892aae6",
+      "target": "nf925cd2b6694"
+    },
+    {
+      "source": "nca4bb6cc8635",
+      "target": "ned4620eebfc0"
+    },
+    {
+      "source": "nca4bb6cc8635",
+      "target": "n211f8b01453f"
+    },
+    {
+      "source": "nca4bb6cc8635",
+      "target": "nc61bf7af2452"
+    },
+    {
+      "source": "n6ad4292c762d",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "n6ad4292c762d",
+      "target": "n41ada892aae6"
+    },
+    {
+      "source": "n6ad4292c762d",
+      "target": "n9e8610dc488f"
+    },
+    {
+      "source": "ne5311af6b1bf",
+      "target": "n6ad4292c762d"
+    },
+    {
+      "source": "ne5311af6b1bf",
+      "target": "nf71d77b1e53d"
+    },
+    {
+      "source": "ne5311af6b1bf",
+      "target": "n1f2d3fcb69bf"
+    },
+    {
+      "source": "nb383c14c9694",
+      "target": "ncb64acf593c4"
+    },
+    {
+      "source": "nb383c14c9694",
+      "target": "nbf0016ecb69e"
+    },
+    {
+      "source": "nb383c14c9694",
+      "target": "nc18f0ba22b19"
+    },
+    {
+      "source": "nf97a7ad9f6c5",
+      "target": "n54501a89f858"
+    },
+    {
+      "source": "nf97a7ad9f6c5",
+      "target": "ne5f00d5eb4e7"
+    },
+    {
+      "source": "nf97a7ad9f6c5",
+      "target": "n6b33eaa94793"
+    },
+    {
+      "source": "ne93238432492",
+      "target": "nb3861b7a18aa"
+    },
+    {
+      "source": "ne93238432492",
+      "target": "ne189c1bc662a"
+    },
+    {
+      "source": "ne93238432492",
+      "target": "ne9033b4e2c54"
+    },
+    {
+      "source": "nc447afccaae9",
+      "target": "nb3861b7a18aa"
+    },
+    {
+      "source": "nc447afccaae9",
+      "target": "ne9033b4e2c54"
+    },
+    {
+      "source": "nc447afccaae9",
+      "target": "ne189c1bc662a"
+    },
+    {
+      "source": "n214dad062dc8",
+      "target": "n0b01f3e0e0ab"
+    },
+    {
+      "source": "n214dad062dc8",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "n214dad062dc8",
+      "target": "nfe45661e3a75"
+    },
+    {
+      "source": "nf71d77b1e53d",
+      "target": "na8b67673061e"
+    },
+    {
+      "source": "nf71d77b1e53d",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "nf71d77b1e53d",
+      "target": "n7a59f5a9ec8c"
+    },
+    {
+      "source": "n12cdf3f7a68a",
+      "target": "n200d8131b8a4"
+    },
+    {
+      "source": "n12cdf3f7a68a",
+      "target": "nf71d77b1e53d"
+    },
+    {
+      "source": "n12cdf3f7a68a",
+      "target": "n7a59f5a9ec8c"
+    },
+    {
+      "source": "ned4620eebfc0",
+      "target": "nc61bf7af2452"
+    },
+    {
+      "source": "ned4620eebfc0",
+      "target": "nca4bb6cc8635"
+    },
+    {
+      "source": "ned4620eebfc0",
+      "target": "n57063eaf4ea9"
+    },
+    {
+      "source": "nc61bf7af2452",
+      "target": "ned4620eebfc0"
+    },
+    {
+      "source": "nc61bf7af2452",
+      "target": "n34bfb21404ab"
+    },
+    {
+      "source": "nc61bf7af2452",
+      "target": "nca4bb6cc8635"
+    },
+    {
+      "source": "n220a9e548687",
+      "target": "nb75bfcb869a4"
+    },
+    {
+      "source": "n220a9e548687",
+      "target": "n5d11edd74b12"
+    },
+    {
+      "source": "n220a9e548687",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "nb75bfcb869a4",
+      "target": "n220a9e548687"
+    },
+    {
+      "source": "nb75bfcb869a4",
+      "target": "ncc0909078ae9"
+    },
+    {
+      "source": "nb75bfcb869a4",
+      "target": "n200d8131b8a4"
+    },
+    {
+      "source": "n0b01f3e0e0ab",
+      "target": "n214dad062dc8"
+    },
+    {
+      "source": "n0b01f3e0e0ab",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "n0b01f3e0e0ab",
+      "target": "n6c8ecac577d5"
+    },
+    {
+      "source": "nb454910d2079",
+      "target": "n335060e6ac00"
+    },
+    {
+      "source": "nb454910d2079",
+      "target": "ne5f00d5eb4e7"
+    },
+    {
+      "source": "nb454910d2079",
+      "target": "n55e2bc46e1e8"
+    },
+    {
+      "source": "nfd186c38e68a",
+      "target": "ne9033b4e2c54"
+    },
+    {
+      "source": "nfd186c38e68a",
+      "target": "ne189c1bc662a"
+    },
+    {
+      "source": "nfd186c38e68a",
+      "target": "nb3861b7a18aa"
+    },
+    {
+      "source": "nf3e697cd366c",
+      "target": "n1cf5bc7a2fc4"
+    },
+    {
+      "source": "nf3e697cd366c",
+      "target": "nfe8a8b1e560f"
+    },
+    {
+      "source": "nf3e697cd366c",
+      "target": "nc620b1ead023"
+    },
+    {
+      "source": "n34bfb21404ab",
+      "target": "n55e2bc46e1e8"
+    },
+    {
+      "source": "n34bfb21404ab",
+      "target": "n53509aa58ccf"
+    },
+    {
+      "source": "n34bfb21404ab",
+      "target": "nc61bf7af2452"
+    },
+    {
+      "source": "n5d11edd74b12",
+      "target": "n220a9e548687"
+    },
+    {
+      "source": "n5d11edd74b12",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n5d11edd74b12",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "n55e2bc46e1e8",
+      "target": "n34bfb21404ab"
+    },
+    {
+      "source": "n55e2bc46e1e8",
+      "target": "n335060e6ac00"
+    },
+    {
+      "source": "n55e2bc46e1e8",
+      "target": "nb454910d2079"
+    },
+    {
+      "source": "n335060e6ac00",
+      "target": "n8ff0d202cc5e"
+    },
+    {
+      "source": "n335060e6ac00",
+      "target": "nb454910d2079"
+    },
+    {
+      "source": "n335060e6ac00",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n335060e6ac00",
+      "target": "n903849165ac4"
+    },
+    {
+      "source": "n8ff0d202cc5e",
+      "target": "nfe8a8b1e560f"
+    },
+    {
+      "source": "n8ff0d202cc5e",
+      "target": "n335060e6ac00"
+    },
+    {
+      "source": "n8ff0d202cc5e",
+      "target": "n26b9f455c901"
+    },
+    {
+      "source": "n8ff0d202cc5e",
+      "target": "n02be8a73958f"
+    },
+    {
+      "source": "nfe8a8b1e560f",
+      "target": "n8ff0d202cc5e"
+    },
+    {
+      "source": "nfe8a8b1e560f",
+      "target": "nf3e697cd366c"
+    },
+    {
+      "source": "nfe8a8b1e560f",
+      "target": "n7a59f5a9ec8c"
+    },
+    {
+      "source": "ncb64acf593c4",
+      "target": "nb3861b7a18aa"
+    },
+    {
+      "source": "ncb64acf593c4",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "ncb64acf593c4",
+      "target": "nb383c14c9694"
+    },
+    {
+      "source": "ne9033b4e2c54",
+      "target": "ne189c1bc662a"
+    },
+    {
+      "source": "ne9033b4e2c54",
+      "target": "nfd186c38e68a"
+    },
+    {
+      "source": "ne9033b4e2c54",
+      "target": "nb3861b7a18aa"
+    },
+    {
+      "source": "n10d44eabda1c",
+      "target": "n26b9f455c901"
+    },
+    {
+      "source": "n10d44eabda1c",
+      "target": "n9c5f7cd89ad1"
+    },
+    {
+      "source": "n10d44eabda1c",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "n42e03e73e59e",
+      "target": "nef99ac665f4b"
+    },
+    {
+      "source": "n42e03e73e59e",
+      "target": "nb22248a0510e"
+    },
+    {
+      "source": "n42e03e73e59e",
+      "target": "nc1f354389c86"
+    },
+    {
+      "source": "nef99ac665f4b",
+      "target": "n42e03e73e59e"
+    },
+    {
+      "source": "nef99ac665f4b",
+      "target": "nc1f354389c86"
+    },
+    {
+      "source": "nef99ac665f4b",
+      "target": "nfe6c97da8b3a"
+    },
+    {
+      "source": "nc1f354389c86",
+      "target": "nfe6c97da8b3a"
+    },
+    {
+      "source": "nc1f354389c86",
+      "target": "nef99ac665f4b"
+    },
+    {
+      "source": "nc1f354389c86",
+      "target": "n42e03e73e59e"
+    },
+    {
+      "source": "nfe6c97da8b3a",
+      "target": "nc1f354389c86"
+    },
+    {
+      "source": "nfe6c97da8b3a",
+      "target": "nef99ac665f4b"
+    },
+    {
+      "source": "nfe6c97da8b3a",
+      "target": "n42e03e73e59e"
+    },
+    {
+      "source": "nb3861b7a18aa",
+      "target": "ncb64acf593c4"
+    },
+    {
+      "source": "nb3861b7a18aa",
+      "target": "n335060e6ac00"
+    },
+    {
+      "source": "nb3861b7a18aa",
+      "target": "ne9033b4e2c54"
+    },
+    {
+      "source": "ne189c1bc662a",
+      "target": "ne9033b4e2c54"
+    },
+    {
+      "source": "ne189c1bc662a",
+      "target": "nfd186c38e68a"
+    },
+    {
+      "source": "ne189c1bc662a",
+      "target": "nb3861b7a18aa"
+    },
+    {
+      "source": "ncc0909078ae9",
+      "target": "nb75bfcb869a4"
+    },
+    {
+      "source": "ncc0909078ae9",
+      "target": "ne5f00d5eb4e7"
+    },
+    {
+      "source": "ncc0909078ae9",
+      "target": "n54501a89f858"
+    },
+    {
+      "source": "ne5f00d5eb4e7",
+      "target": "nb454910d2079"
+    },
+    {
+      "source": "ne5f00d5eb4e7",
+      "target": "n6c8ecac577d5"
+    },
+    {
+      "source": "ne5f00d5eb4e7",
+      "target": "ncc0909078ae9"
+    },
+    {
+      "source": "n54501a89f858",
+      "target": "n8ff0d202cc5e"
+    },
+    {
+      "source": "n54501a89f858",
+      "target": "ncc0909078ae9"
+    },
+    {
+      "source": "n54501a89f858",
+      "target": "nbf0016ecb69e"
+    },
+    {
+      "source": "n200d8131b8a4",
+      "target": "n6c8ecac577d5"
+    },
+    {
+      "source": "n200d8131b8a4",
+      "target": "n12cdf3f7a68a"
+    },
+    {
+      "source": "n200d8131b8a4",
+      "target": "nb75bfcb869a4"
+    },
+    {
+      "source": "n6c8ecac577d5",
+      "target": "n200d8131b8a4"
+    },
+    {
+      "source": "n6c8ecac577d5",
+      "target": "ne5f00d5eb4e7"
+    },
+    {
+      "source": "n6c8ecac577d5",
+      "target": "nf925cd2b6694"
+    },
+    {
+      "source": "n26b9f455c901",
+      "target": "n10d44eabda1c"
+    },
+    {
+      "source": "n26b9f455c901",
+      "target": "n9c5f7cd89ad1"
+    },
+    {
+      "source": "n26b9f455c901",
+      "target": "ncc0909078ae9"
+    },
+    {
+      "source": "nc18f0ba22b19",
+      "target": "nb383c14c9694"
+    },
+    {
+      "source": "nc18f0ba22b19",
+      "target": "n6b33eaa94793"
+    },
+    {
+      "source": "nc18f0ba22b19",
+      "target": "na5f9ff69e082"
+    },
+    {
+      "source": "n152be16b2a54",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "n152be16b2a54",
+      "target": "nb4635b308e96"
+    },
+    {
+      "source": "n152be16b2a54",
+      "target": "n94388dfcb900"
+    },
+    {
+      "source": "n152be16b2a54",
+      "target": "nc61bf7af2452"
+    },
+    {
+      "source": "n94388dfcb900",
+      "target": "nc127862dff0f"
+    },
+    {
+      "source": "n94388dfcb900",
+      "target": "n2fc2ba404463"
+    },
+    {
+      "source": "n94388dfcb900",
+      "target": "n9a637759692d"
+    }
+  ],
+  "themes": [
+    {
+      "source": "nb3861b7a18aa",
+      "target": "ncb64acf593c4"
+    },
+    {
+      "source": "n54501a89f858",
+      "target": "n8ff0d202cc5e"
+    },
+    {
+      "source": "n8ff0d202cc5e",
+      "target": "n335060e6ac00"
+    },
+    {
+      "source": "n335060e6ac00",
+      "target": "n5d11edd74b12"
+    },
+    {
+      "source": "nfe8a8b1e560f",
+      "target": "nf3e697cd366c"
+    },
+    {
+      "source": "nf3e697cd366c",
+      "target": "n1cf5bc7a2fc4"
+    },
+    {
+      "source": "nf97a7ad9f6c5",
+      "target": "n97f71ee64a0e"
+    },
+    {
+      "source": "n53509aa58ccf",
+      "target": "n97f71ee64a0e"
+    },
+    {
+      "source": "n54501a89f858",
+      "target": "ncc0909078ae9"
+    },
+    {
+      "source": "ncc0909078ae9",
+      "target": "n5d11edd74b12"
+    },
+    {
+      "source": "n26b9f455c901",
+      "target": "n10d44eabda1c"
+    },
+    {
+      "source": "n6c8ecac577d5",
+      "target": "n200d8131b8a4"
+    },
+    {
+      "source": "n6c8ecac577d5",
+      "target": "ne5f00d5eb4e7"
+    },
+    {
+      "source": "ne5f00d5eb4e7",
+      "target": "nb454910d2079"
+    },
+    {
+      "source": "nb75bfcb869a4",
+      "target": "n220a9e548687"
+    },
+    {
+      "source": "n0b01f3e0e0ab",
+      "target": "n214dad062dc8"
+    },
+    {
+      "source": "n26b9f455c901",
+      "target": "n9c5f7cd89ad1"
+    },
+    {
+      "source": "n10d44eabda1c",
+      "target": "n9c5f7cd89ad1"
+    },
+    {
+      "source": "n200d8131b8a4",
+      "target": "n12cdf3f7a68a"
+    },
+    {
+      "source": "nf71d77b1e53d",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "ne5311af6b1bf",
+      "target": "n6ad4292c762d"
+    },
+    {
+      "source": "n6ad4292c762d",
+      "target": "n41ada892aae6"
+    },
+    {
+      "source": "n41ada892aae6",
+      "target": "n20c3accabdf9"
+    },
+    {
+      "source": "n20c3accabdf9",
+      "target": "na8b67673061e"
+    },
+    {
+      "source": "nfe6c97da8b3a",
+      "target": "nc1f354389c86"
+    },
+    {
+      "source": "nc1f354389c86",
+      "target": "nef99ac665f4b"
+    },
+    {
+      "source": "nef99ac665f4b",
+      "target": "n42e03e73e59e"
+    },
+    {
+      "source": "n42e03e73e59e",
+      "target": "nb22248a0510e"
+    },
+    {
+      "source": "nb22248a0510e",
+      "target": "n930a2f2182b5"
+    },
+    {
+      "source": "n930a2f2182b5",
+      "target": "n0cd5373e55e1"
+    },
+    {
+      "source": "n0cd5373e55e1",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "na0adf45b6624",
+      "target": "n6fd3032b06f9"
+    },
+    {
+      "source": "na0adf45b6624",
+      "target": "n1a7b0970289b"
+    },
+    {
+      "source": "n1a7b0970289b",
+      "target": "nb0434203cf20"
+    },
+    {
+      "source": "na0adf45b6624",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n6fd3032b06f9",
+      "target": "nb0434203cf20"
+    },
+    {
+      "source": "n55e2bc46e1e8",
+      "target": "n34bfb21404ab"
+    },
+    {
+      "source": "n34bfb21404ab",
+      "target": "nc61bf7af2452"
+    },
+    {
+      "source": "nc61bf7af2452",
+      "target": "ned4620eebfc0"
+    },
+    {
+      "source": "ned4620eebfc0",
+      "target": "nca4bb6cc8635"
+    },
+    {
+      "source": "nca4bb6cc8635",
+      "target": "n211f8b01453f"
+    },
+    {
+      "source": "n211f8b01453f",
+      "target": "n3a3b8f8e8495"
+    },
+    {
+      "source": "n3a3b8f8e8495",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "nfd2af294b8b6",
+      "target": "nb4635b308e96"
+    },
+    {
+      "source": "ne189c1bc662a",
+      "target": "ne9033b4e2c54"
+    },
+    {
+      "source": "ne9033b4e2c54",
+      "target": "nfd186c38e68a"
+    },
+    {
+      "source": "n54501a89f858",
+      "target": "nfe6c97da8b3a"
+    },
+    {
+      "source": "ncc0909078ae9",
+      "target": "nb75bfcb869a4"
+    },
+    {
+      "source": "n8ff0d202cc5e",
+      "target": "n26b9f455c901"
+    },
+    {
+      "source": "n335060e6ac00",
+      "target": "n34bfb21404ab"
+    },
+    {
+      "source": "n5d11edd74b12",
+      "target": "n220a9e548687"
+    },
+    {
+      "source": "n5d11edd74b12",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "ncb64acf593c4",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "nb3861b7a18aa",
+      "target": "n1a7b0970289b"
+    },
+    {
+      "source": "nf97a7ad9f6c5",
+      "target": "n1cf5bc7a2fc4"
+    },
+    {
+      "source": "n53509aa58ccf",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n6c8ecac577d5",
+      "target": "n6fd3032b06f9"
+    },
+    {
+      "source": "n214dad062dc8",
+      "target": "ne5311af6b1bf"
+    },
+    {
+      "source": "n9c5f7cd89ad1",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "n220a9e548687",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "nf71d77b1e53d",
+      "target": "na8b67673061e"
+    },
+    {
+      "source": "n6ad4292c762d",
+      "target": "na0adf45b6624"
+    },
+    {
+      "source": "n20c3accabdf9",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n0cd5373e55e1",
+      "target": "nfd2af294b8b6"
+    },
+    {
+      "source": "n731b2c10251f",
+      "target": "nb4635b308e96"
+    },
+    {
+      "source": "nfd186c38e68a",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "ned4620eebfc0",
+      "target": "n731b2c10251f"
+    },
+    {
+      "source": "n97f71ee64a0e",
+      "target": "nf3e697cd366c"
+    }
+  ]
+}
