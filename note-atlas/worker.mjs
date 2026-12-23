@@ -2,7 +2,7 @@
 // Analytics: POST /api/event writes to Workers Analytics Engine (binding ANALYTICS),
 // D1 (binding DB, table atlas_events) and structured Workers Logs. No IP address is stored;
 // visitor is a random UUID the browser keeps in localStorage.
-const ALLOWED = new Set(['pageview','select','open_note','outbound','search','zoom_in','zoom_out','reset','toggle_themes','heartbeat','hidden','visible','exit']);
+const ALLOWED = new Set(['pageview','select','open_note','outbound','search','zoom_in','zoom_out','reset','toggle_themes','galaxy_switch','heartbeat','hidden','visible','exit']);
 function clean(v, max = 300) { return typeof v === 'string' ? v.slice(0, max) : ''; }
 async function handleEvent(request, env) {
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
