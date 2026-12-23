@@ -3,9 +3,12 @@
 const data=await fetch('/graph.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('data');return r.json()});
 const nodes=data.nodes.map(n=>({...n})), byId=new Map(nodes.map(n=>[n.id,n])), edges=data.edges.map(e=>({...e,source:byId.get(e.source),target:byId.get(e.target)})), themes=(data.themes||[]).map(e=>({...e,source:byId.get(e.source),target:byId.get(e.target),theme:true}));
 
-const sessionId=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2));
+const genId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2));
+const sessionId=genId();
+// Persistent anonymous visitor ID: random UUID kept in localStorage. No IP/fingerprint.
+let visitorId='';try{visitorId=localStorage.getItem('atlas_visitor')||'';if(!visitorId){visitorId=genId();localStorage.setItem('atlas_visitor',visitorId)}}catch(e){if(!visitorId)visitorId=genId()}
 const startedAt=Date.now(); let lastAction='pageview', selectedId='', actionCount=0;
-function track(type,extra={}){lastAction=type;actionCount++;const payload={type,session:sessionId,at:Date.now(),elapsed:Date.now()-startedAt,selected:selectedId,actions:actionCount,path:location.pathname+location.search,referrer:document.referrer||'',...extra};try{const body=JSON.stringify(payload);if(navigator.sendBeacon&&navigator.sendBeacon('/api/event',new Blob([body],{type:'application/json'})))return;fetch('/api/event',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{})}catch(e){}}
+function track(type,extra={}){lastAction=type;actionCount++;const payload={type,session:sessionId,visitor:visitorId,at:Date.now(),elapsed:Date.now()-startedAt,selected:selectedId,actions:actionCount,path:location.pathname+location.search,referrer:document.referrer||'',...extra};try{const body=JSON.stringify(payload);if(navigator.sendBeacon&&navigator.sendBeacon('/api/event',new Blob([body],{type:'application/json'})))return;fetch('/api/event',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{})}catch(e){}}
 const utm={};for(const k of ['utm_source','utm_medium','utm_campaign','article'])utm[k]=new URLSearchParams(location.search).get(k)||'';
 track('pageview',{...utm,viewport:innerWidth+'x'+innerHeight,lang:navigator.language||'',tz:Intl.DateTimeFormat().resolvedOptions().timeZone||''});
 setInterval(()=>{if(!document.hidden)track('heartbeat')},30000);
