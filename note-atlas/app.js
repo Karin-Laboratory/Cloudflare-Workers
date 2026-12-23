@@ -25,7 +25,7 @@ const today=new Date();today.setHours(0,0,0,0);
 function isNew(n){if(!n.date)return false;const d=new Date(n.date+'T00:00:00');if(isNaN(d))return false;const diff=(today-d)/86400000;return diff<=7&&diff>=-7}
 for(const n of nodes)n.isNew=isNew(n);
 const dots=ng.selectAll('g').data(nodes,d=>d.id).join('g').attr('class',d=>'node'+(d.isNew?' is-new':'')).attr('data-id',d=>d.id).attr('role','button').attr('tabindex',0).attr('aria-label',d=>(d.title||d.label)+(d.isNew?'（New!!）':''));
-dots.append('circle').attr('class','hit').attr('r',19);
+dots.append('rect').attr('class','hit').attr('rx',6);
 function titleCard(n){
  const canvas=document.createElement('canvas');canvas.width=320;canvas.height=168;
  const c=canvas.getContext('2d');
@@ -55,7 +55,15 @@ dots.call(d3.drag().clickDistance(4)
  .on('start',(e,d)=>{clearTimeout(pending);d.dragging=true;d.fx=d.x;d.fy=d.y;sim.alphaTarget(.22).restart()})
  .on('drag',(e,d)=>{lastTap.at=0;d.fx=e.x;d.fy=e.y})
  .on('end',(e,d)=>{d.dragging=false;if(d!==selected)d.fx=d.fy=null;if(!e.active)sim.alphaTarget(0)}));
-function draw(){captions();if(selected&&!selected.dragging){selected.fx=Math.abs(selected.fx)<.2?0:selected.fx*.82;selected.fy=Math.abs(selected.fy)<.2?0:selected.fy*.82;}dots.attr('transform',d=>'translate('+d.x+','+d.y+')');if(paths)paths.attr('d',e=>{const s=e.source,t=e.target,dx=t.x-s.x,dy=t.y-s.y,len=Math.hypot(dx,dy)||1,rs=s.radius+1,rt=t.radius+3;const x1=s.x+dx/len*rs,y1=s.y+dy/len*rs,x2=t.x-dx/len*rt,y2=t.y-dy/len*rt;const curve=e.theme?0:Math.min(22,len*.09);return 'M'+x1+','+y1+' Q'+((x1+x2)/2-dy/len*curve)+','+((y1+y2)/2+dx/len*curve)+' '+x2+','+y2})}
+// Distance from node centre to the thumbnail rectangle edge along (ux,uy),
+// so arrows start/finish exactly at the thumbnail border (+ margin).
+function edgeDist(n,ux,uy,margin){
+ const hw=(n.photo?n.photo.width:2*n.radius)/2,hh=(n.photo?n.photo.height:2*n.radius)/2;
+ const tx=Math.abs(ux)>1e-6?hw/Math.abs(ux):Infinity;
+ const ty=Math.abs(uy)>1e-6?hh/Math.abs(uy):Infinity;
+ return Math.min(tx,ty)+margin;
+}
+function draw(){captions();if(selected&&!selected.dragging){selected.fx=Math.abs(selected.fx)<.2?0:selected.fx*.82;selected.fy=Math.abs(selected.fy)<.2?0:selected.fy*.82;}dots.attr('transform',d=>'translate('+d.x+','+d.y+')');if(paths)paths.attr('d',e=>{const s=e.source,t=e.target,dx=t.x-s.x,dy=t.y-s.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,rs=edgeDist(s,ux,uy,2),rt=edgeDist(t,ux,uy,5);const x1=s.x+ux*rs,y1=s.y+uy*rs,x2=t.x-ux*rt,y2=t.y-uy*rt;const curve=e.theme?0:Math.min(22,len*.09);return 'M'+x1+','+y1+' Q'+((x1+x2)/2-dy/len*curve)+','+((y1+y2)/2+dx/len*curve)+' '+x2+','+y2})}
 function edgeKind(e){return e.source===selected?'out':e.target===selected?'in':'normal'}
 function setPaths(){paths=eg.selectAll('path').data(showThemes?[...themes,...edges]:edges,e=>(e.theme?'t':'r')+e.source.id+e.target.id).join('path').attr('class',e=>'edge '+(e.theme?'theme':selected&&(e.source===selected||e.target===selected)?'active':selected?'muted':'')).attr('stroke',e=>palette[edgeKind(e)]).attr('stroke-dasharray',e=>e.theme?'3 6':null).attr('marker-end',e=>e.theme?null:'url(#arrow-'+edgeKind(e)+')');}
 function orbit(list,r,start=0,arc=Math.PI*2){list.forEach((n,i)=>{let a=start+(i+.5)/list.length*arc;n.tx=Math.cos(a)*r;n.ty=Math.sin(a)*r})}
@@ -73,36 +81,13 @@ function shells(root){
  levels[4]=nodes.filter(n=>n.depth===4);
  return levels;
 }
-// Reserve space for the circles first, then fit the closest covers first.
+// The thumbnail IS the node: its centre sits exactly where the old
+// circle centre was (node x,y). Size varies by depth only.
 function placeCovers(small){
- const occupied=nodes.map(n=>[n.tx-n.radius-2,n.ty-n.radius-2,n.tx+n.radius+2,n.ty+n.radius+2]);
  const widths=small?[93,66,51,39,26,81]:[168,126,93,69,41,99];
- for(const n of [...nodes].sort((a,b)=>a.depth-b.depth)){
-
-   const x=n.tx+n.radius+(n.depth===0?8:4);
-   let best=Infinity;
-   for(const ratio of [1,.9,.8,.7,.6,.52]){
-     const width=Math.round(widths[n.depth]*ratio),height=Math.round(width*670/1280);
-     for(const shift of (n.depth===0?[0,-.68,.68,-1.16,1.16,-1.65,1.65,-2,2]:[0,-.68,.68,-1.16,1.16])){
-       const y=n.ty+(shift-.5)*height,box=[x,y,x+width,y+height];
-       let score=(1-ratio)*5+Math.abs(shift);
-       if(selected&&n.depth<4&&box[2]>w/2-3)score+=10;
-       // Keep the highlighted arrows visible between the image and its node.
-       if(n.depth<2)for(const target of n.links){
-         const dx=target.tx-n.tx;
-         if(dx<=0||target.depth>1)continue;
-         const slope=(target.ty-n.ty)/dx;
-         const a=n.ty+slope*(x-n.tx),b=n.ty+slope*Math.min(dx,box[2]-n.tx);
-         if(Math.min(a,b)<box[3]+6&&Math.max(a,b)>y-6)score+=4;
-       }
-       for(const b of occupied){
-         const dx=Math.min(box[2],b[2])-Math.max(x,b[0]),dy=Math.min(box[3],b[3])-Math.max(y,b[1]);
-         if(dx>0&&dy>0)score+=20+dx*dy;
-       }
-       if(score<best){best=score;n.photo={x:x-n.tx,y:y-n.ty,width,height,box}}
-     }
-   }
-   occupied.push(n.photo.box);
+ for(const n of nodes){
+   const width=widths[n.depth],height=Math.round(width*670/1280);
+   n.photo={x:-width/2,y:-height/2,width,height};
  }
  dots.select('.cover').transition().duration(430)
    .attr('x',n=>n.photo.x).attr('y',n=>n.photo.y)
@@ -110,10 +95,12 @@ function placeCovers(small){
  dots.select('.frame').transition().duration(430)
    .attr('x',n=>n.photo.x).attr('y',n=>n.photo.y)
    .attr('width',n=>n.photo.width).attr('height',n=>n.photo.height);
+ dots.select('.hit')
+   .attr('x',n=>n.photo.x-4).attr('y',n=>n.photo.y-4)
+   .attr('width',n=>n.photo.width+8).attr('height',n=>n.photo.height+8);
  dots.select('.new-badge').transition().duration(430)
    .attr('transform',n=>'translate('+(n.photo.x+n.photo.width)+','+n.photo.y+')');
 }
-
 function layout(){
  if(!w||!h)return;
  const small=w<550,rx=Math.max(116,w/2-(small?46:88)),ry=Math.max(126,h/2-(small?114:88));
@@ -153,31 +140,31 @@ function layout(){
  for(const n of nodes){n.radius=sizes[n.depth];n.font=fonts[n.depth]}
  placeCovers(small);
  dots.attr('data-depth',n=>n.depth).classed('dim',n=>n.depth===4).sort((a,b)=>b.depth-a.depth);
- dots.select('.hit').attr('r',n=>Math.max(n.radius+4,small?17:15));
- dots.select('text.label').style('font-size',n=>n.font+'px').attr('y',n=>n.radius+n.font+4)
+ dots.select('text.label').style('font-size',n=>n.font+'px').attr('y',n=>n.photo.height/2+n.font+4)
    .each(function(n){n.tw=this.getComputedTextLength()});
  paths.style('opacity',e=>!selected?null:Math.max(e.source.depth,e.target.depth)===4 ? .055:e.theme ? .21:Math.max(e.source.depth,e.target.depth)===3 ? .36:Math.max(e.source.depth,e.target.depth)===2 ? .62:1);
- sim.force('collision').radius(n=>n.radius+6);
+ sim.force('collision').radius(n=>Math.hypot(n.photo.width,n.photo.height)/2*.72+4);
  sim.force('x').x(n=>n.tx);sim.force('y').y(n=>n.ty);sim.alpha(1).restart();
  svg.transition().duration(650).call(zoom.transform,d3.zoomIdentity.translate(w/2,h/2).scale(scale));
 }
 // Give nearer titles priority. Zooming in reveals crowded outer labels.
 function captions(){
  const {k,x,y}=d3.zoomTransform(svg.node());
- const boxes=nodes.filter(n=>n.depth<4).map(n=>[n.x-n.radius,n.y-n.radius,n.x+n.radius,n.y+n.radius]);
+ const boxes=[];
  for(const n of nodes)if(n.photo){
    const p=n.photo,l=n.x+p.x,t=n.y+p.y;
    boxes.push([l-1,t-1,l+p.width+1,t+p.height+1]);
  }
  d3.selectAll(ng.selectAll('.node text.label').nodes().reverse()).each(function(n){
-   if(!selected){this.style.pointerEvents='visiblePainted';this.style.opacity=1;this.setAttribute('x',0);this.setAttribute('y',Math.max(n.radius,n.photo?n.photo.y+n.photo.height:0)+n.font+5);return}
+   if(!selected){this.style.pointerEvents='visiblePainted';this.style.opacity=1;this.setAttribute('x',0);this.setAttribute('y',(n.photo?n.photo.height/2:n.radius)+n.font+5);return}
    const factor=1/Math.max(1,Math.min(k,1.7)),half=n.tw*factor/2+3;
    this.style.fontSize=n.font*factor+'px';
    const dx=Math.max(-half*.8,Math.min(half*.8,Math.max(-n.x+half+(5-x)/k,Math.min(0,(w-5-x)/k-half-n.x))));
    let visible=false;
-   const positions=[[dx,n.radius+n.font+4],[dx,-n.radius-5],[dx,n.radius+n.font+10],[dx,-n.radius-11]];
+   const hh=n.photo?n.photo.height/2:n.radius,hw=n.photo?n.photo.width/2:n.radius;
+   const positions=[[dx,hh+n.font+4],[dx,-hh-5],[dx,hh+n.font+10],[dx,-hh-11]];
    if(n.depth===1)for(const side of [Math.sign(n.x)||1,-Math.sign(n.x)||-1]){
-     const shift=side*(half+n.radius+4);
+     const shift=side*(half+hw+4);
      if((n.x+shift-half)*k+x>2&&(n.x+shift+half)*k+x<w-2)
        positions.push([shift,n.font*.34],[shift,n.font+8]);
    }
