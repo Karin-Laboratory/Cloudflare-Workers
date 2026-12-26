@@ -68,7 +68,7 @@ CREATE INDEX IF NOT EXISTS idx_atlas_events_type_ts ON atlas_events (type, ts);
 
 ## 集計の注意
 
-- コンバージョン率は「pageview があり、かつ open_note に到達したセッション ÷ pageview セッション」。
+- コンバージョン率は「選択期間内に pageview があり、note記事URLへの open_note または outbound が1回以上あるセッション ÷ 同期間の pageview セッション」。同一セッション内の複数遷移は1回と数え、プロフィール・外部サイトへの遷移や空のセッションIDは除外する。pageview セッションが0の場合は `—` を表示する。
 - 記事遷移回数は `open_note` + `outbound` のうち destination が note 記事URL
   （`note.com/<user>/n/<id>`）のもの。ダブルクリック等は `open_note`、
   「noteで記事を読む」リンクのクリックは `outbound` として記録されます。

@@ -67,8 +67,12 @@ function articleCell(id, titles) {
 }
 // note article URLs look like https://note.com/<user>/n/<articleId>
 function noteArticleId(destination) {
-  const m = /note\.com\/[^/?#]+\/n\/(n[0-9a-z]+)/i.exec(destination || '');
-  return m ? m[1] : '';
+  try {
+    const u = new URL(destination || '');
+    if (u.hostname !== 'note.com' || !['https:', 'http:'].includes(u.protocol) || u.username || u.password || u.port) return '';
+    const m = /^\/[^/]+\/n\/(n[0-9a-f]{12})\/?$/i.exec(u.pathname);
+    return m ? m[1].toLowerCase() : '';
+  } catch { return ''; }
 }
 function destinationLabel(destination, titles) {
   const id = noteArticleId(destination);
@@ -105,7 +109,7 @@ async function dashboard(env, days) {
   const since = periodStart(days, now);
   const q = async (sql, ...binds) => (await env.DB.prepare(sql).bind(...binds).all()).results || [];
 
-  const [titles, summaryRows, sourceRows, transitionRows, dwellRows, typeRows, recentRows,
+  const [titles, summaryRows, conversionRows, sourceRows, transitionRows, dwellRows, typeRows, recentRows,
     exitRows, lastOutboundRows, popularityRows, selectRows, envRows, hourRows, weekdayRows] = await Promise.all([
     loadTitles(),
     q(`SELECT
@@ -113,12 +117,14 @@ async function dashboard(env, days) {
          COUNT(DISTINCT NULLIF(visitor, '')) AS visitors,
          COUNT(DISTINCT NULLIF(session, '')) AS sessions,
          COALESCE(SUM(type = 'pageview'), 0) AS pageviews,
-         COUNT(DISTINCT CASE WHEN type = 'pageview' THEN NULLIF(session, '') END) AS pv_sessions,
-         (SELECT COUNT(*) FROM (
-            SELECT session FROM atlas_events WHERE ts >= ? AND session <> ''
-            GROUP BY session HAVING SUM(type = 'pageview') > 0 AND SUM(type = 'open_note') > 0
-          )) AS conv_sessions
-       FROM atlas_events WHERE ts >= ?`, since, since),
+         COUNT(DISTINCT CASE WHEN type = 'pageview' THEN NULLIF(session, '') END) AS pv_sessions
+       FROM atlas_events WHERE ts >= ?`, since),
+    // Only sessions with a pageview in this period are eligible. Deduplicate
+    // by session after validating both kinds of article-open destination.
+    q(`SELECT DISTINCT e.session, e.destination FROM atlas_events e
+       WHERE e.ts >= ? AND e.session <> '' AND e.type IN ('open_note', 'outbound')
+         AND EXISTS (SELECT 1 FROM atlas_events p WHERE p.session = e.session
+                     AND p.ts >= ? AND p.type = 'pageview')`, since, since),
     q(`SELECT referrer, utm_source, visitor, COUNT(*) AS c FROM atlas_events
        WHERE ts >= ? AND type = 'pageview' GROUP BY referrer, utm_source, visitor`, since),
     // destination is like https://note.com/<user>/n/<id>, hence the extra % segment.
@@ -152,7 +158,8 @@ async function dashboard(env, days) {
   ]);
 
   const s = summaryRows[0] || {};
-  const convRate = s.pv_sessions > 0 ? ((s.conv_sessions / s.pv_sessions) * 100).toFixed(1) + '%' : '—';
+  const convSessions = new Set(conversionRows.filter(r => noteArticleId(r.destination)).map(r => r.session)).size;
+  const convRate = s.pv_sessions > 0 ? ((convSessions / s.pv_sessions) * 100).toFixed(1) + '%' : '—';
 
   // 1. Traffic sources: utm_source wins, else referrer host, else direct.
   const sources = new Map();
@@ -330,7 +337,7 @@ td.r,th.r{text-align:right}.nowrap{white-space:nowrap}
   <div class="card"><div class="label">ユニーク訪問者</div><div class="value">${num(s.visitors)}</div><div class="sub">visitor (localStorage UUID)</div></div>
   <div class="card"><div class="label">セッション</div><div class="value">${num(s.sessions)}</div></div>
   <div class="card"><div class="label">pageview</div><div class="value">${num(s.pageviews)}</div></div>
-  <div class="card"><div class="label">コンバージョン率</div><div class="value">${esc(convRate)}</div><div class="sub">open_note到達 ${num(s.conv_sessions)} / pageview ${num(s.pv_sessions)} セッション</div></div>
+  <div class="card"><div class="label">コンバージョン率</div><div class="value">${esc(convRate)}</div><div class="sub">note記事遷移 ${num(convSessions)} / pageview ${num(s.pv_sessions)} セッション</div></div>
   <div class="card"><div class="label">総イベント</div><div class="value">${num(s.total)}</div></div>
 </div>
 
