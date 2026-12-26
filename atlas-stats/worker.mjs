@@ -104,10 +104,25 @@ function bars(entries) {
 const topEntries = (map, limit) => [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit);
 
 // --- dashboard ---------------------------------------------------------------
-async function dashboard(env, days) {
+const SCOPES = [
+  { id: 'public', label: '一般訪問者のみ' },
+  { id: 'internal', label: '内部アクセスのみ' },
+  { id: 'all', label: '全アクセス' },
+];
+const INTERNAL = `(EXISTS (SELECT 1 FROM atlas_internal_ids i WHERE i.kind = 'visitor' AND i.id = e.visitor)
+  OR EXISTS (SELECT 1 FROM atlas_internal_ids i WHERE i.kind = 'session' AND i.id = e.session))`;
+function scopeQuery(sql, scope) {
+  if (scope === 'all') return sql;
+  const predicate = scope === 'internal' ? INTERNAL : 'NOT ' + INTERNAL;
+  // One common filtered relation for every metric, including both sides
+  // of conversion and every subquery. Preserve rowid for stable sorting.
+  return `WITH scoped_events AS (SELECT e.rowid AS rowid, e.* FROM atlas_events e WHERE ${predicate}) `
+    + sql.replace(/\batlas_events\b/g, 'scoped_events');
+}
+async function dashboard(env, days, scope) {
   const now = Date.now();
   const since = periodStart(days, now);
-  const q = async (sql, ...binds) => (await env.DB.prepare(sql).bind(...binds).all()).results || [];
+  const q = async (sql, ...binds) => (await env.DB.prepare(scopeQuery(sql, scope)).bind(...binds).all()).results || [];
 
   const [titles, summaryRows, conversionRows, sourceRows, transitionRows, dwellRows, typeRows, recentRows,
     exitRows, lastOutboundRows, popularityRows, selectRows, envRows, hourRows, weekdayRows] = await Promise.all([
@@ -290,7 +305,9 @@ async function dashboard(env, days) {
   const weekdayNames = ['日', '月', '火', '水', '木', '金', '土'];
 
   const nav = PERIODS.map(p =>
-    `<a href="?days=${p.days}"${p.days === days ? ' class="active"' : ''}>${esc(p.label)}</a>`).join('');
+    `<a href="?days=${p.days}&amp;scope=${scope}"${p.days === days ? ' class="active"' : ''}>${esc(p.label)}</a>`).join('');
+  const scopeNav = SCOPES.map(p =>
+    `<a href="?days=${days}&amp;scope=${p.id}"${p.id === scope ? ' class="active"' : ''}>${esc(p.label)}</a>`).join('');
   const range = days === 0 ? '全期間' : `${df.format(since)} 〜 ${df.format(now)} (JST)`;
 
   return `<!doctype html>
@@ -331,7 +348,11 @@ td.r,th.r{text-align:right}.nowrap{white-space:nowrap}
 <main>
 <h1>note-atlas アクセス解析</h1>
 <div class="muted">${esc(range)} · 生成 ${esc(dtf.format(now))} (JST)</div>
-<nav class="period">${nav}</nav>
+<nav class="period" aria-label="集計期間">${nav}</nav>
+<nav class="period" aria-label="アクセス区分">${scopeNav}</nav>
+<p class="note">内部アクセスは登録済みブラウザまたはテストセッション。未判別のアクセスは一般訪問者に含みます。
+  <a href="https://note-atlas.karin-lab.com/?atlas_internal=1" target="_blank" rel="noopener noreferrer">このブラウザを内部登録</a>
+  · <a href="https://note-atlas.karin-lab.com/?atlas_test=1" target="_blank" rel="noopener noreferrer">テスト用Atlas</a></p>
 
 <div class="cards">
   <div class="card"><div class="label">ユニーク訪問者</div><div class="value">${num(s.visitors)}</div><div class="sub">visitor (localStorage UUID)</div></div>
@@ -411,10 +432,13 @@ export default {
     if (!env.DB) {
       return new Response('D1 binding DB is not configured\n', { status: 500, headers: { 'cache-control': 'no-store' } });
     }
-    const raw = new URL(request.url).searchParams.get('days');
+    const params = new URL(request.url).searchParams;
+    const raw = params.get('days');
+    const requestedScope = params.get('scope');
+    const scope = SCOPES.some(s => s.id === requestedScope) ? requestedScope : 'public';
     const days = ['1', '7', '30', '0'].includes(raw) ? Number(raw) : 7;
     try {
-      const html = await dashboard(env, days);
+      const html = await dashboard(env, days, scope);
       return new Response(html, {
         headers: {
           'content-type': 'text/html; charset=utf-8',

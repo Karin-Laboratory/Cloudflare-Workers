@@ -76,3 +76,10 @@ CREATE INDEX IF NOT EXISTS idx_atlas_events_type_ts ON atlas_events (type, ts);
   実際の滞在より短く出ることがあります（heartbeat は30秒間隔、離脱時は `exit`）。
 - `select` にはページ表示直後の自動選択が含まれます。回遊経路の先頭はその記事になりがちです。
 - 個人サイト規模のイベント量を前提に、回遊経路などは期間内の全 `select` を読んで集計します。
+
+## 内部アクセスの分類（2026-12-26）
+- `?scope=public|internal|all`（既定 public）。期間切替でも区分を保持し、全SQLを同じ分類済みイベント集合に適用する。
+- [internal-access-schema.sql](internal-access-schema.sql) を既存D1に適用する（追加テーブルのみ、ログの削除・変更なし）。
+- [運営者登録](https://note-atlas.karin-lab.com/?atlas_internal=1) は匿名訪問者IDで永続分類、[動作確認](https://note-atlas.karin-lab.com/?atlas_test=1) はセッション単位分類。どちらも公開記事のリンクに使用しない。運営者は各ブラウザの登録が必要。
+- 過去ログの分類は確実に特定できたIDのみを `atlas_internal_ids` に登録する。未確認アクセスは一般として集計。生イベント・Analytics Engineのデータはそのまま保存する。
+- 本番の3区分の件数、期間切替、コンバージョン率、既存の認証保護を検証する。デプロイは既存の karin-atlas-stats Workerだけを対象にし、本体Workerとは分離する。
