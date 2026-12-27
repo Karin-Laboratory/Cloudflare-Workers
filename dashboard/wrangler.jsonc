@@ -1,0 +1,31 @@
+{
+  "name": "karin-dashboard",
+  "main": "index.js",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "dashboard.karin-lab.com",
+      "custom_domain": true
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "VIEWS",
+      "id": "c027608922b349f7b5b8ff8451235174"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.05,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  }
+}

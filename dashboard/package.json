@@ -1,0 +1,11 @@
+{
+  "name": "karin-dashboard",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "check": "node --check index.js && node check.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.142.0"
+  }
+}
