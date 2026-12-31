@@ -10,6 +10,9 @@
       "custom_domain": true
     }
   ],
+  "durable_objects": {
+    "bindings": [{ "name": "VEHICLE_LIVE", "class_name": "VehicleLive" }]
+  },
   "kv_namespaces": [
     {
       "binding": "VIEWS",
