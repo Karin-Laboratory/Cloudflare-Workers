@@ -98,6 +98,10 @@ export const plotsLiveScript = String.raw`'use strict';
       const s = await response.json();
       if (!Number.isFinite(Date.parse(s?.utc))) throw new Error('Invalid timestamp');
       const added = ingest(s);
+      if (added) {
+        const newest = Math.max(...[...byId.values()].map(c => c.points.at(-1)?.[0] || 0));
+        if (newest > ranges[0].end) ranges[0].end = newest;
+      }
       const age = Number.isFinite(s.source_age_s) ? s.source_age_s : NaN;
       if (Number.isFinite(age) && age >= -5 && age <= 35) {
         status.textContent = 'ライブ受信中 ・ 最終計測 ' + formatTime(s.latest_received_ms) +
@@ -119,6 +123,8 @@ export const plotsLiveScript = String.raw`'use strict';
         liveRange.end = Date.now();
         liveRange.start = liveRange.end - WINDOW_MS;
         select(liveRange);
+      } else if (active === ranges[0]) {
+        select(active);
       }
       setTimeout(poll, Math.max(100, PERIOD_MS - (performance.now() - started)));
     }
