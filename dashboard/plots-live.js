@@ -15,6 +15,8 @@ export const plotsLiveScript = String.raw`'use strict';
   let followLive = true;
   let lastSnapshot = 0;
   let errors = 0;
+  let serverUtcMs = NaN;
+  let serverReadAt = 0;
 
   const status = document.createElement('p');
   status.id = 'live-status';
@@ -96,7 +98,10 @@ export const plotsLiveScript = String.raw`'use strict';
       });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const s = await response.json();
-      if (!Number.isFinite(Date.parse(s?.utc))) throw new Error('Invalid timestamp');
+      const serverTime = Date.parse(s?.utc);
+      if (!Number.isFinite(serverTime)) throw new Error('Invalid timestamp');
+      serverUtcMs = serverTime;
+      serverReadAt = performance.now();
       const added = ingest(s);
       if (added) {
         const newest = Math.max(...[...byId.values()].map(c => c.points.at(-1)?.[0] || 0));
@@ -120,7 +125,9 @@ export const plotsLiveScript = String.raw`'use strict';
       clearTimeout(timeout);
       // Refresh the time scale even when no new telemetry has arrived.
       if (active === liveRange || followLive) {
-        liveRange.end = Date.now();
+        liveRange.end = Number.isFinite(serverUtcMs)
+          ? serverUtcMs + (performance.now() - serverReadAt)
+          : Date.now();
         liveRange.start = liveRange.end - WINDOW_MS;
         select(liveRange);
       } else if (active === ranges[0]) {
