@@ -13,6 +13,7 @@
   "durable_objects": {
     "bindings": [{ "name": "VEHICLE_LIVE", "class_name": "VehicleLive" }]
   },
+  "migrations": [{ "tag": "vehicle-live-v1", "new_sqlite_classes": ["VehicleLive"] }],
   "kv_namespaces": [
     {
       "binding": "VIEWS",
