@@ -43,27 +43,24 @@ function periodStart(days, now) {
   return todayStartUtc - (days - 1) * DAY_MS;
 }
 
-// --- article titles from graph.json (best effort; fall back to IDs) ----------
-let titleCache = { at: 0, map: new Map() };
-async function loadTitles() {
-  if (titleCache.map.size && Date.now() - titleCache.at < 60 * 60 * 1000) return titleCache.map;
+// --- article titles and permalinks from graph.json ---------------------------
+let articleCache = { at: 0, map: new Map() };
+async function loadArticles() {
+  if (articleCache.map.size && Date.now() - articleCache.at < 60 * 60 * 1000) return articleCache.map;
   try {
     const r = await fetch(GRAPH_URL, { cf: { cacheTtl: 3600, cacheEverything: true } });
     if (!r.ok) throw new Error('graph.json HTTP ' + r.status);
     const data = await r.json();
     const map = new Map();
-    for (const n of data.nodes || []) if (n && n.id) map.set(n.id, n.title || n.label || n.id);
-    titleCache = { at: Date.now(), map };
+    for (const n of data.nodes || []) {
+      if (n?.id) map.set(n.id, { title: n.title || n.label || n.id, url: articleUrl(n.url, n.id) });
+    }
+    articleCache = { at: Date.now(), map };
     return map;
   } catch (e) {
     console.log(JSON.stringify({ atlas_stats_graph_error: String(e) }));
-    return titleCache.map; // stale copy, or empty -> IDs are shown as-is
+    return articleCache.map; // stale copy, or empty -> IDs are shown as-is
   }
-}
-function articleCell(id, titles) {
-  const title = titles.get(id);
-  if (!title || title === id) return `<span class="mono">${esc(id)}</span>`;
-  return `${esc(title)} <span class="muted mono">${esc(id)}</span>`;
 }
 // note article URLs look like https://note.com/<user>/n/<articleId>
 function noteArticleId(destination) {
@@ -74,9 +71,13 @@ function noteArticleId(destination) {
     return m ? m[1].toLowerCase() : '';
   } catch { return ''; }
 }
-function destinationLabel(destination, titles) {
-  const id = noteArticleId(destination);
-  if (id) return titles.get(id) || id;
+// Only link to an article permalink. Never carry log query strings or fragments.
+function articleUrl(destination, id) {
+  if (!id || noteArticleId(destination) !== id) return '';
+  const author = new URL(destination).pathname.split('/')[1];
+  return /^[a-z0-9_]+$/i.test(author) ? `https://note.com/${author}/n/${id}` : '';
+}
+function destinationLabel(destination) {
   try {
     const u = new URL(destination);
     return u.hostname + u.pathname;
@@ -124,9 +125,9 @@ async function dashboard(env, days, scope) {
   const since = periodStart(days, now);
   const q = async (sql, ...binds) => (await env.DB.prepare(scopeQuery(sql, scope)).bind(...binds).all()).results || [];
 
-  const [titles, summaryRows, conversionRows, sourceRows, transitionRows, dwellRows, typeRows, recentRows,
+  const [catalog, summaryRows, conversionRows, sourceRows, transitionRows, dwellRows, typeRows, recentRows,
     exitRows, lastOutboundRows, popularityRows, selectRows, envRows, hourRows, weekdayRows] = await Promise.all([
-    loadTitles(),
+    loadArticles(),
     q(`SELECT
          COUNT(*) AS total,
          COUNT(DISTINCT NULLIF(visitor, '')) AS visitors,
@@ -172,6 +173,39 @@ async function dashboard(env, days, scope) {
        FROM atlas_events WHERE ts >= ? AND type = 'pageview' GROUP BY w`, since),
   ]);
 
+  // Old logs may reference articles no longer in the graph. Keep inferred URLs
+  // local to this request, separate from the cached public catalog.
+  const loggedUrls = new Map();
+  for (const rows of [transitionRows, lastOutboundRows, recentRows, exitRows]) {
+    for (const { destination } of rows) {
+      if (!destination) continue;
+      const id = noteArticleId(destination);
+      if (id && !catalog.get(id)?.url && !loggedUrls.has(id)) {
+        const url = articleUrl(destination, id);
+        if (url) loggedUrls.set(id, url);
+      }
+    }
+  }
+  function articleLink(id, html) {
+    const url = catalog.get(id)?.url || loggedUrls.get(id);
+    return url ? `<a class="article" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${html}</a>` : html;
+  }
+  function articleCell(id) {
+    const title = catalog.get(id)?.title;
+    return articleLink(id, !title || title === id
+      ? `<span class="mono">${esc(id)}</span>`
+      : `${esc(title)} <span class="muted mono">${esc(id)}</span>`);
+  }
+  function destinationCell(destination, via) {
+    const id = destination && noteArticleId(destination);
+    const label = id ? catalog.get(id)?.title || id : destination ? destinationLabel(destination) : '';
+    const text = trunc([label, via].filter(Boolean).join(' / ') || '—', 80);
+    if (!id) return esc(text);
+    // Apply the original 80-character limit before markup, leaving via outside the link.
+    const shown = label.length > 80 ? text : label;
+    return articleLink(id, esc(shown)) + esc(text.slice(shown.length));
+  }
+
   const s = summaryRows[0] || {};
   const convSessions = new Set(conversionRows.filter(r => noteArticleId(r.destination)).map(r => r.session)).size;
   const convRate = s.pv_sessions > 0 ? ((convSessions / s.pv_sessions) * 100).toFixed(1) + '%' : '—';
@@ -200,7 +234,7 @@ async function dashboard(env, days, scope) {
     if (id) transitions.set(id, (transitions.get(id) || 0) + r.c);
   }
   const transitionTable = table(['記事', '遷移回数'],
-    topEntries(transitions, 20).map(([id, c]) => tr([td(articleCell(id, titles)), td(num(c), 'r')])));
+    topEntries(transitions, 20).map(([id, c]) => tr([td(articleCell(id)), td(num(c), 'r')])));
 
   // 3. Dwell time: per-session max elapsed_ms (time of the last event seen).
   const dwell = dwellRows.map(r => Number(r.m) || 0).sort((a, b) => a - b);
@@ -224,8 +258,8 @@ async function dashboard(env, days, scope) {
     recentRows.map(r => tr([
       td(esc(dtf.format(r.ts)), 'nowrap'),
       td(`<span class="mono">${esc(r.type)}</span>`),
-      td(r.article ? articleCell(r.article, titles) : '<span class="muted">—</span>'),
-      td(esc(trunc([r.destination ? destinationLabel(r.destination, titles) : '', r.via].filter(Boolean).join(' / ') || '—', 80))),
+      td(r.article ? articleCell(r.article) : '<span class="muted">—</span>'),
+      td(destinationCell(r.destination, r.via)),
       td(esc(dur(r.elapsed_ms)), 'r nowrap'),
       td(`<span class="mono muted">${esc((r.visitor || '').slice(0, 8) || '—')}</span>`),
     ])));
@@ -233,7 +267,10 @@ async function dashboard(env, days, scope) {
   // 5. Exits: exit-event destination, and each session's last outbound target.
   const exitLabels = { note: 'noteへ遷移直後 (note)', leave: 'そのまま離脱 (leave)' };
   const exitTable = table(['exit destination', 'セッション'],
-    exitRows.map(r => tr([td(esc(exitLabels[r.destination] || r.destination || '(なし)')), td(num(r.c), 'r')])));
+    exitRows.map(r => {
+      const label = exitLabels[r.destination] || r.destination || '(なし)';
+      return tr([td(articleLink(noteArticleId(r.destination), esc(label))), td(num(r.c), 'r')]);
+    }));
   const lastOutbound = new Map();
   for (const r of lastOutboundRows) {
     const key = noteArticleId(r.destination) || r.destination || '(なし)';
@@ -241,7 +278,7 @@ async function dashboard(env, days, scope) {
   }
   const lastOutboundTable = table(['最後の outbound 先', 'セッション'],
     topEntries(lastOutbound, 20).map(([key, c]) => tr([
-      td(key.startsWith('n') && titles.has(key) ? articleCell(key, titles) : esc(trunc(destinationLabel(key, titles), 80))),
+      td(catalog.has(key) ? articleCell(key) : articleLink(key, esc(trunc(destinationLabel(key), 80)))),
       td(num(c), 'r'),
     ])));
 
@@ -249,9 +286,9 @@ async function dashboard(env, days, scope) {
   const bySelects = [...popularityRows].filter(r => r.selects > 0).sort((a, b) => b.selects - a.selects).slice(0, 15);
   const byOpens = [...popularityRows].filter(r => r.opens > 0).sort((a, b) => b.opens - a.opens).slice(0, 15);
   const selectTable = table(['記事', 'select', 'open'],
-    bySelects.map(r => tr([td(articleCell(r.article, titles)), td(num(r.selects), 'r'), td(num(r.opens), 'r')])));
+    bySelects.map(r => tr([td(articleCell(r.article)), td(num(r.selects), 'r'), td(num(r.opens), 'r')])));
   const openTable = table(['記事', 'open', 'select'],
-    byOpens.map(r => tr([td(articleCell(r.article, titles)), td(num(r.opens), 'r'), td(num(r.selects), 'r')])));
+    byOpens.map(r => tr([td(articleCell(r.article)), td(num(r.opens), 'r'), td(num(r.selects), 'r')])));
 
   // 7. Browsing paths: consecutive select pairs + recent session examples.
   //    The initial auto-select on page load is included in the data.
@@ -272,7 +309,7 @@ async function dashboard(env, days, scope) {
   const pairTable = table(['遷移 (select → select)', '回数'],
     topEntries(pairs, 15).map(([key, c]) => {
       const [from, to] = key.split('\0');
-      return tr([td(`${articleCell(from, titles)} → ${articleCell(to, titles)}`), td(num(c), 'r')]);
+      return tr([td(`${articleCell(from)} → ${articleCell(to)}`), td(num(c), 'r')]);
     }));
   const recentPaths = [...sessions.values()]
     .filter(sess => sess.path.length >= 2)
@@ -282,7 +319,7 @@ async function dashboard(env, days, scope) {
     recentPaths.map(sess => tr([
       td(esc(dtf.format(sess.lastTs)), 'nowrap'),
       td(`<span class="mono muted">${esc((sess.visitor || '').slice(0, 8) || '—')}</span>`),
-      td(sess.path.slice(0, 12).map(id => esc(titles.get(id) || id)).join(' → ') + (sess.path.length > 12 ? ` → … (${num(sess.path.length)}件)` : '')),
+      td(sess.path.slice(0, 12).map(id => articleLink(id, esc(catalog.get(id)?.title || id))).join(' → ') + (sess.path.length > 12 ? ` → … (${num(sess.path.length)}件)` : '')),
     ])));
 
   // 8. Environment (pageview basis): device by viewport width, lang, country.
@@ -336,6 +373,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:600;white-space:nowrap}
 td.r,th.r{text-align:right}.nowrap{white-space:nowrap}
+a.article{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a.article:hover,a.article:focus-visible{text-decoration-thickness:2px}
+a.article:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .bar-row{display:flex;align-items:center;gap:10px;margin:3px 0;font-size:14px}
 .bar-label{flex:0 0 7.5em;text-align:right;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar-track{flex:1;background:var(--card);border-radius:4px;height:14px;overflow:hidden}
